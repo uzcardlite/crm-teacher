@@ -2,7 +2,7 @@
 
 - Bu MUSTAQIL "Ustoz" (o'qituvchi) ilovasi — multi-tenant CRM'ning o'qituvchi kabineti (React + Vite + Capacitor, appId `uz.ncrm.ustoz`). Admin/superadmin ilova alohida `crm-frontend` repoda yashaydi; bu repo undan nusxalab ajratilgan va faqat o'qituvchi qismini saqlaydi.
 - Marshrutlar FAQAT `/login` + `/teacher/*` (App.jsx shunga qayta yozilgan). Admin/superadmin sahifalari, komponentlari va api modullari bu repodan olib tashlangan — ularni qayta qo'shma.
-- Backend allaqachon tayyor va Railway'da ishlab turibdi: https://crm-backend-production-49b2.up.railway.app
+- Backend allaqachon tayyor va Railway'da ishlab turibdi: https://api.ncrm.uz
 - Mobil ilova (Capacitor) `server.url` orqali `https://ustoz.ncrm.uz`ni yuklaydi — UI o'zgarishlari serverga deploy qilinganda ilovaga yetib boradi.
 - DIZAYN TIZIMI (juda muhim, hamma joyda izchil qo'llanilsin):
   - Sidebar: to'q tungi-ko'k fon (#12182B), oq-kulrang matn (#C7C9D6), faol bo'lim amber fon (#F5A623) bilan ajratiladi, matni to'q amber (#412402)

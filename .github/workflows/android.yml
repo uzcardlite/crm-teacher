@@ -43,7 +43,7 @@ jobs:
       - name: Build web assets
         run: npm run build
         env:
-          VITE_API_URL: https://crm-backend-production-49b2.up.railway.app
+          VITE_API_URL: https://api.ncrm.uz
 
       # The android/ project is not committed; generate it fresh from
       # capacitor.config.json (appId uz.ncrm.ustoz) on every build.

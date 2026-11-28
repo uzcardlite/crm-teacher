@@ -9,7 +9,7 @@ import {
 // Fall back to the production backend so the build works even when
 // VITE_API_URL is not set in the deploy environment (.env is gitignored).
 const baseURL =
-  import.meta.env.VITE_API_URL || "https://crm-backend-production-49b2.up.railway.app";
+  import.meta.env.VITE_API_URL || "https://api.ncrm.uz";
 
 const apiClient = axios.create({ baseURL });
 

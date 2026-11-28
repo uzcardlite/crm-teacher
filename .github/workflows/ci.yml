@@ -44,4 +44,4 @@ jobs:
         # value. CI only needs it to be a valid URL so the bundle resolves.
         run: npm run build
         env:
-          VITE_API_URL: https://crm-backend-production-49b2.up.railway.app
+          VITE_API_URL: https://api.ncrm.uz
