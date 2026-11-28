@@ -3,7 +3,7 @@ import { Download, X } from "lucide-react";
 
 // Bump this on every store release. The bundled app compares it against the
 // remote app-version.json; a newer remote version triggers the update prompt.
-export const APP_VERSION = "1.0.0";
+export const APP_VERSION = "1.0.1";
 
 // Where the latest version metadata lives (always fetched from the live web, so
 // even the old remote-loading app can read it).
