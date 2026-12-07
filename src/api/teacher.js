@@ -303,3 +303,19 @@ export function getMyLessonLog(params) {
 export function saveMyLessonLog(payload) {
   return apiClient.put("/api/v1/teacher/lesson-log", payload).then((res) => res.data);
 }
+
+// --- Lesson cancel / move requests (decided by an administrator) ---------
+
+export function listMyLessonRequests() {
+  return apiClient.get("/api/v1/teacher/lesson-requests").then((res) => res.data);
+}
+
+export function createLessonRequest(payload) {
+  return apiClient.post("/api/v1/teacher/lesson-requests", payload).then((res) => res.data);
+}
+
+export function withdrawLessonRequest(id) {
+  return apiClient
+    .post(`/api/v1/teacher/lesson-requests/${id}/withdraw`)
+    .then((res) => res.data);
+}

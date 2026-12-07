@@ -9,10 +9,13 @@ import {
   Clock,
   Coffee,
   DoorOpen,
+  CalendarX,
   GraduationCap,
   Users,
 } from "lucide-react";
-import { getMyWeek } from "../../api/teacher";
+import { getMyWeek, listMyLessonRequests } from "../../api/teacher";
+import LessonRequestModal from "../../components/teacher/LessonRequestModal";
+import LessonRequestsCard from "../../components/teacher/LessonRequestsCard";
 import Card from "../../components/ui/Card";
 import FirstVisitGuide from "../../components/ui/FirstVisitGuide";
 import PageTitle from "../../components/ui/PageTitle";
@@ -177,7 +180,7 @@ function NowCard({ lesson, current, onMark }) {
   );
 }
 
-function LessonRow({ lesson, onMark, onOpenGroup }) {
+function LessonRow({ lesson, onMark, onOpenGroup, onRequest, pendingRequest }) {
   const { t } = useTranslation();
   const style = STATE_STYLE[lesson.displayState] || STATE_STYLE.upcoming;
   const canMark = ["live", "pending", "missed"].includes(lesson.displayState);
@@ -250,6 +253,20 @@ function LessonRow({ lesson, onMark, onOpenGroup }) {
             )}
           </div>
         )}
+        {pendingRequest ? (
+          <p className="mt-2 text-xs font-medium text-warning">{t("teacher.lessonRequest.pendingChip")}</p>
+        ) : (
+          onRequest && (
+            <button
+              type="button"
+              onClick={() => onRequest(lesson)}
+              className="mt-2 flex min-h-[36px] items-center gap-1.5 text-xs text-fg-muted transition-colors hover:text-fg"
+            >
+              <CalendarX size={14} aria-hidden="true" />
+              {t("teacher.lessonRequest.open")}
+            </button>
+          )
+        )}
         {canMark && (
           <button
             type="button"
@@ -298,6 +315,20 @@ export default function Schedule() {
   const [loading, setLoading] = useState(true);
   const [current, setCurrent] = useState(nowMinutes);
   const touchX = useRef(null);
+  const [requests, setRequests] = useState([]);
+  const [requestFor, setRequestFor] = useState(null);
+
+  // Optional: an older backend without requests simply shows none.
+  useEffect(() => {
+    listMyLessonRequests().then(setRequests).catch(() => {});
+  }, []);
+
+  function upsertRequest(req) {
+    setRequests((list) => [req, ...list.filter((item) => item.id !== req.id)]);
+  }
+  const pendingKeys = new Set(
+    requests.filter((req) => req.status === "pending").map((req) => `${req.group_id}|${req.lesson_date}`),
+  );
 
   const load = useCallback(
     (start) => {
@@ -435,6 +466,8 @@ export default function Schedule() {
         </button>
       </div>
 
+      <LessonRequestsCard requests={requests} onChanged={upsertRequest} />
+
       <WeekStrip days={days} selected={selected} todayIso={todayIso} counts={counts} alerts={alerts} onPick={pickDay} lang={lang} />
 
       {/* selected day */}
@@ -477,7 +510,19 @@ export default function Schedule() {
                 row.type === "break" ? (
                   <BreakRow key={row.key} minutes={row.minutes} />
                 ) : (
-                  <LessonRow key={row.key} lesson={row.lesson} onMark={mark} onOpenGroup={openGroup} />
+                  <LessonRow
+                    key={row.key}
+                    lesson={row.lesson}
+                    onMark={mark}
+                    onOpenGroup={openGroup}
+                    // Only lessons still ahead can be cancelled or moved.
+                    onRequest={
+                      row.lesson.displayState === "upcoming" && row.lesson.date >= todayIso
+                        ? setRequestFor
+                        : null
+                    }
+                    pendingRequest={pendingKeys.has(`${row.lesson.group_id}|${row.lesson.date}`)}
+                  />
                 ),
               )}
             </div>
@@ -491,6 +536,15 @@ export default function Schedule() {
           {t("teacher.schedule.emptyWeek")}
         </p>
       )}
+
+      <LessonRequestModal
+        lesson={requestFor}
+        onClose={() => setRequestFor(null)}
+        onCreated={(req) => {
+          upsertRequest(req);
+          setRequestFor(null);
+        }}
+      />
 
       <FirstVisitGuide id="schedule-v2" steps={guideSteps} />
     </div>

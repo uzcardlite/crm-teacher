@@ -624,6 +624,35 @@
       "saved": "Mavzu yozildi",
       "cleared": "Mavzu o'chirildi",
       "saveError": "Mavzuni saqlab bo'lmadi"
+    },
+    "lessonRequest": {
+      "open": "Bekor qilish / ko'chirishni so'rash",
+      "title": "Dars bo'yicha so'rov",
+      "lesson": "{{group}} · {{date}}, {{time}}",
+      "kind": {
+        "cancel": "Bekor qilish",
+        "move": "Ko'chirish"
+      },
+      "cancelHint": "Admin tasdiqlasa, dars jadvaldan olinadi va o'tilmagan dars sifatida hisoblanadi.",
+      "newDate": "Yangi sana",
+      "newTime": "Yangi vaqt",
+      "reason": "Sabab",
+      "reasonPlaceholder": "Masalan: kasalman, seminarga ketaman",
+      "send": "Yuborish",
+      "sending": "Yuborilmoqda...",
+      "sent": "So'rov adminga yuborildi",
+      "sendError": "So'rovni yuborib bo'lmadi",
+      "mine": "So'rovlarim",
+      "moveTo": "Ko'chirish → {{date}} {{time}}",
+      "note": "Admin izohi: {{note}}",
+      "withdraw": "Qaytarib olish",
+      "pendingChip": "So'rov yuborilgan — admin javobi kutilmoqda",
+      "status": {
+        "pending": "Kutilmoqda",
+        "approved": "Tasdiqlandi",
+        "rejected": "Rad etildi",
+        "withdrawn": "Qaytarib olindi"
+      }
     }
   }
 }
