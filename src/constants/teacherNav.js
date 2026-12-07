@@ -23,20 +23,22 @@ import {
 export const TEACHER_NAV_ITEMS = [
   { to: "/teacher/dashboard", labelKey: "teacher.nav.dashboard", shortLabelKey: "teacher.nav.short.dashboard", icon: LayoutDashboard, permission: "teacher_cabinet.view", primary: true },
   { to: "/teacher/exams", labelKey: "teacher.nav.exams", icon: GraduationCap, permission: "teacher_cabinet.grades", primary: true },
-  // Reaksiya + Do'stlar + Xulq used to be three separate destinations — merged
-  // into one tab. The dock's raised centre belongs to Davomat (TeacherLayout).
-  // `permission` as an array is "any of" — either half of the old feature
-  // set is enough to see the tab (see TeacherLayout's allowedTabs filter).
-  { to: "/teacher/recognition", labelKey: "teacher.nav.recognition", shortLabelKey: "teacher.nav.short.recognition", icon: Award, permission: ["teacher_cabinet.reactions", "teacher_cabinet.behaviour"], primary: true },
+  // The dock's raised centre belongs to Davomat (TeacherLayout). Homework is
+  // set every lesson, so it sits in the bar; Rag'batlantirish (occasional)
+  // moved to the ☰ menu (2026-12-07).
   { to: "/teacher/attendance", labelKey: "teacher.nav.attendance", icon: CalendarCheck, permission: "teacher_cabinet.attendance", primary: true },
+  { to: "/teacher/homework", labelKey: "teacher.nav.homework", icon: ClipboardList, permission: "teacher_cabinet.homework", primary: true },
   { to: "/teacher/groups", labelKey: "teacher.nav.groups", icon: UsersRound, permission: "teacher_cabinet.view", primary: true },
   // Chat deliberately has no `primary` flag and is excluded from the drawer:
   // its entry point is the labelled header pill (Farzandim-style), so it stays
   // here only for the route title and permission gate.
   { to: "/teacher/chat", labelKey: "teacher.nav.chat", icon: MessagesSquare, permission: "teacher_cabinet.chat", headerOnly: true },
-  { to: "/teacher/homework", labelKey: "teacher.nav.homework", icon: ClipboardList, permission: "teacher_cabinet.homework" },
-  { to: "/teacher/booking", labelKey: "teacher.nav.booking", icon: CalendarClock, permission: "teacher_cabinet.booking" },
   { to: "/teacher/schedule", labelKey: "teacher.nav.schedule", icon: CalendarDays, permission: "teacher_cabinet.view" },
+  // Reaksiya + Do'stlar + Xulq used to be three separate destinations — merged
+  // into one tab. `permission` as an array is "any of" — either half of the old
+  // feature set is enough to see the tab (see TeacherLayout's allowedTabs filter).
+  { to: "/teacher/recognition", labelKey: "teacher.nav.recognition", shortLabelKey: "teacher.nav.short.recognition", icon: Award, permission: ["teacher_cabinet.reactions", "teacher_cabinet.behaviour"] },
+  { to: "/teacher/booking", labelKey: "teacher.nav.booking", icon: CalendarClock, permission: "teacher_cabinet.booking" },
   { to: "/teacher/salary", labelKey: "teacher.nav.salary", icon: Banknote, permission: "teacher_cabinet.view" },
 ];
 
