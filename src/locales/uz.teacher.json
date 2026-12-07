@@ -178,7 +178,8 @@
       "modeMonth": "Oylik",
       "monthError": "Oylik davomatni yuklab bo'lmadi",
       "monthEmpty": "Bu oyda dars yoki o'quvchi yo'q",
-      "notMarked": "belgilanmagan"
+      "notMarked": "belgilanmagan",
+      "parentNotice": "Ota-onasi ogohlantirgan: {{reason}}"
     },
     "exams": {
       "groupsError": "Guruhlarni yuklab bo'lmadi",

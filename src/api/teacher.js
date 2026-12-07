@@ -41,6 +41,13 @@ export function listMyAttendance(params) {
     .then((res) => res.data);
 }
 
+// Parents' "my child will miss this lesson" notes for one group and day.
+export function listMyAbsenceNotices(params) {
+  return apiClient
+    .get("/api/v1/teacher/absence-notices", { params })
+    .then((res) => res.data);
+}
+
 export function bulkMarkMyAttendance(payload) {
   return apiClient
     .post("/api/v1/teacher/attendance/bulk", payload)

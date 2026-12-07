@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { CheckCheck } from "lucide-react";
+import { CheckCheck, MessageSquareText } from "lucide-react";
 import {
   bulkMarkMyAttendance,
+  listMyAbsenceNotices,
   listMyAttendance,
   listMyGroups,
   listMyGroupStudents,
@@ -58,6 +59,8 @@ export default function Attendance() {
   const [mode, setMode] = useState(searchParams.get("view") === "month" ? "month" : "day");
   const [month, setMonth] = useState(currentMonthValue);
   const [attendanceMap, setAttendanceMap] = useState({});
+  // student_id -> parent's reasons for this lesson (portal "kelolmaydi").
+  const [notices, setNotices] = useState({});
   const [loadingDaily, setLoadingDaily] = useState(false);
   const [saving, setSaving] = useState(false);
   // Bumped after a save so the unmarked list reloads without a page refresh.
@@ -82,11 +85,18 @@ export default function Attendance() {
   async function loadDaily() {
     setLoadingDaily(true);
     try {
-      const [groupStudents, records] = await Promise.all([
+      const [groupStudents, records, noticeList] = await Promise.all([
         listMyGroupStudents(groupId),
         listMyAttendance({ group_id: groupId, date }),
+        // A hint only: the register must still open if this call fails.
+        listMyAbsenceNotices({ group_id: groupId, date }).catch(() => []),
       ]);
       setRoster(groupStudents);
+      const byStudent = {};
+      noticeList.forEach((notice) => {
+        (byStudent[notice.student_id] ||= []).push(notice.reason);
+      });
+      setNotices(byStudent);
       const map = {};
       records.forEach((record) => {
         map[record.student_id] = record.status;
@@ -141,8 +151,12 @@ export default function Attendance() {
   function markAllPresent() {
     setAttendanceMap((prev) => {
       const next = { ...prev };
+      // A child whose parent announced the absence is left for the teacher
+      // to decide — "all present" must not quietly overrule the parent.
       roster.forEach((student) => {
-        if (!next[student.student_id]) next[student.student_id] = "present";
+        if (!next[student.student_id] && !notices[student.student_id]) {
+          next[student.student_id] = "present";
+        }
       });
       return next;
     });
@@ -280,7 +294,19 @@ export default function Attendance() {
                     className={cn("flex items-center gap-3 py-2.5 pl-4 pr-3", index > 0 && "border-t border-line")}
                   >
                     <Avatar photoUrl={student.photo_url} name={student.student_full_name} size="sm" zoomOnHover />
-                    <span className="min-w-0 flex-1 truncate text-base text-fg">{student.student_full_name}</span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-base text-fg">{student.student_full_name}</span>
+                      {notices[student.student_id] && (
+                        <span className="mt-0.5 flex items-start gap-1 text-xs text-info">
+                          <MessageSquareText className="mt-px h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                          <span className="line-clamp-2">
+                            {t("teacher.attendance.parentNotice", {
+                              reason: notices[student.student_id].join("; "),
+                            })}
+                          </span>
+                        </span>
+                      )}
+                    </span>
                     {/* Bor / Kech / Yo'q — one segmented control per student */}
                     <span className="grid shrink-0 grid-cols-3 gap-0.5 rounded-[9px] bg-surface-sunken p-0.5">
                       {Object.entries(STATUS_CONFIG).map(([status, config]) => {
