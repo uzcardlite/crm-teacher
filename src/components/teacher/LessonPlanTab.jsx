@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ListOrdered, Plus } from "lucide-react";
+import { Check, ListOrdered, Plus } from "lucide-react";
 import {
   addMyLessonPlans,
   deleteMyLessonPlan,
@@ -16,6 +16,8 @@ import Skeleton from "../ui/Skeleton";
 import Textarea from "../ui/Textarea";
 import { toast } from "../ui/Toast";
 import { getErrorMessage } from "../../utils/apiError";
+import { formatDate } from "../../utils/format";
+import { cn } from "../../utils/cn";
 
 // The group's teaching plan, lesson by lesson. Topics are added in bulk —
 // one per line, the way teachers already keep them in a notebook or in the
@@ -134,12 +136,21 @@ export default function LessonPlanTab({ groupId }) {
               key={plan.id}
               onClick={() => openEdit(plan)}
               leading={
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-surface-sunken text-xs font-semibold tabular-nums text-fg-secondary">
-                  {plan.lesson_number}
+                <span
+                  className={cn(
+                    "flex h-7 w-7 items-center justify-center rounded-full text-xs font-semibold tabular-nums",
+                    plan.covered_on ? "bg-success-bg text-success" : "bg-surface-sunken text-fg-secondary",
+                  )}
+                >
+                  {plan.covered_on ? <Check size={14} aria-hidden="true" /> : plan.lesson_number}
                 </span>
               }
-              title={plan.topic}
-              subtitle={plan.notes}
+              title={plan.covered_on ? `${plan.lesson_number}. ${plan.topic}` : plan.topic}
+              subtitle={
+                [plan.covered_on && t("teacher.lessonPlan.coveredOn", { date: formatDate(plan.covered_on) }), plan.notes]
+                  .filter(Boolean)
+                  .join(" · ") || null
+              }
             />
           ))}
         </GroupedList>

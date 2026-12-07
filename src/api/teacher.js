@@ -292,3 +292,14 @@ export function updateMyLessonPlan(planId, payload) {
 export function deleteMyLessonPlan(planId) {
   return apiClient.delete(`/api/v1/teacher/lesson-plans/${planId}`);
 }
+
+// --- Class journal: the topic taught at one lesson -------------------------
+
+export function getMyLessonLog(params) {
+  return apiClient.get("/api/v1/teacher/lesson-log", { params }).then((res) => res.data);
+}
+
+// A blank topic clears the day's line.
+export function saveMyLessonLog(payload) {
+  return apiClient.put("/api/v1/teacher/lesson-log", payload).then((res) => res.data);
+}

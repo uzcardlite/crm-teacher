@@ -614,7 +614,16 @@
       "notesLabel": "Izoh (mashqlar, sahifalar)",
       "delete": "Darsni rejadan o'chirish",
       "deleteWarning": "Keyingi darslar raqami bittaga suriladi.",
-      "deleteConfirm": "O'chirish"
+      "deleteConfirm": "O'chirish",
+      "coveredOn": "O'tildi: {{date}}"
+    },
+    "lessonTopic": {
+      "label": "Bugungi mavzu",
+      "fromPlan": "Ish rejadagi navbatdagi mavzu — bosing",
+      "placeholder": "Masalan: Past Simple, 12-mashq",
+      "saved": "Mavzu yozildi",
+      "cleared": "Mavzu o'chirildi",
+      "saveError": "Mavzuni saqlab bo'lmadi"
     }
   }
 }

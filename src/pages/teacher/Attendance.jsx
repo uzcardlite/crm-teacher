@@ -11,6 +11,7 @@ import {
 } from "../../api/teacher";
 import MonthGrid from "../../components/attendance/MonthGrid";
 import UnmarkedBanner from "../../components/attendance/UnmarkedBanner";
+import LessonTopicCard from "../../components/teacher/LessonTopicCard";
 import MonthSwitcher, { currentMonthValue } from "../../components/ui/MonthSwitcher";
 import PageTitle from "../../components/ui/PageTitle";
 import Segmented from "../../components/ui/Segmented";
@@ -336,6 +337,8 @@ export default function Attendance() {
         />
       ) : (
         <>
+          {!offlineRoster && <LessonTopicCard groupId={groupId} date={date} />}
+
           {/* Summary: one row of counts, like a system stats strip. */}
           <Card padding="p-0" className="grid grid-cols-4 py-3.5">
             {[
