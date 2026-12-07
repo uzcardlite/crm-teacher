@@ -179,7 +179,18 @@
       "monthError": "Oylik davomatni yuklab bo'lmadi",
       "monthEmpty": "Bu oyda dars yoki o'quvchi yo'q",
       "notMarked": "belgilanmagan",
-      "parentNotice": "Ota-onasi ogohlantirgan: {{reason}}"
+      "parentNotice": "Ota-onasi ogohlantirgan: {{reason}}",
+      "savedOffline": "Internet yo'q — davomat telefonda saqlandi, ulanganda o'zi yuboriladi",
+      "pendingSync_one": "{{count}} ta davomat hali yuborilmagan — internet ulanishi bilan o'zi yuboriladi",
+      "pendingSync_other": "{{count}} ta davomat hali yuborilmagan — internet ulanishi bilan o'zi yuboriladi",
+      "offlineRoster": "Internet yo'q: o'quvchilar ro'yxati oxirgi yuklangan holatda",
+      "syncSent_one": "Internetsiz saqlangan {{count}} ta davomat yuborildi",
+      "syncSent_other": "Internetsiz saqlangan {{count}} ta davomat yuborildi",
+      "syncRejected": "{{date}} kungi davomat qabul qilinmadi: {{reason}}",
+      "pendingSync_few": "{{count}} ta davomat hali yuborilmagan — internet ulanishi bilan o'zi yuboriladi",
+      "pendingSync_many": "{{count}} ta davomat hali yuborilmagan — internet ulanishi bilan o'zi yuboriladi",
+      "syncSent_few": "Internetsiz saqlangan {{count}} ta davomat yuborildi",
+      "syncSent_many": "Internetsiz saqlangan {{count}} ta davomat yuborildi"
     },
     "exams": {
       "groupsError": "Guruhlarni yuklab bo'lmadi",

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { CheckCheck, MessageSquareText } from "lucide-react";
+import { CheckCheck, CloudOff, MessageSquareText } from "lucide-react";
 import {
   bulkMarkMyAttendance,
   listMyAbsenceNotices,
@@ -22,6 +22,14 @@ import DateInput from "../../components/ui/DateInput";
 import Skeleton from "../../components/ui/Skeleton";
 import { toast } from "../../components/ui/Toast";
 import { getErrorMessage } from "../../utils/apiError";
+import { useAuth } from "../../context/AuthContext";
+import {
+  QUEUE_EVENT,
+  enqueueAttendance,
+  isNetworkError,
+  pendingAttendance,
+  pendingFor,
+} from "../../utils/attendanceQueue";
 import { cn } from "../../utils/cn";
 
 // Same three-state config (and exact token classes) as the admin
@@ -44,8 +52,32 @@ function todayISO() {
 
 const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
 
+// Last roster seen per group, so a register can still be filled in when the
+// connection drops between opening the app and reaching the classroom.
+const ROSTER_CACHE = "ustoz.rosterCache";
+
+function cachedRoster(groupId) {
+  try {
+    return JSON.parse(localStorage.getItem(ROSTER_CACHE) || "{}")[groupId] || null;
+  } catch {
+    return null;
+  }
+}
+
+function cacheRoster(groupId, roster) {
+  try {
+    const all = JSON.parse(localStorage.getItem(ROSTER_CACHE) || "{}");
+    all[groupId] = roster;
+    localStorage.setItem(ROSTER_CACHE, JSON.stringify(all));
+  } catch {
+    // Storage full or blocked: the cache is a convenience only.
+  }
+}
+
 export default function Attendance() {
   const { t } = useTranslation();
+  const { user } = useAuth();
+  const userId = user?.id;
   const [groups, setGroups] = useState([]);
   // The timetable links here with ?group=&date= for one lesson.
   const [searchParams] = useSearchParams();
@@ -65,6 +97,16 @@ export default function Attendance() {
   const [saving, setSaving] = useState(false);
   // Bumped after a save so the unmarked list reloads without a page refresh.
   const [disciplineKey, setDisciplineKey] = useState(0);
+  // Registers saved offline and not yet sent (TeacherLayout sends them).
+  const [pendingCount, setPendingCount] = useState(() => (userId ? pendingAttendance(userId).length : 0));
+  const [offlineRoster, setOfflineRoster] = useState(false);
+
+  useEffect(() => {
+    const refresh = () => setPendingCount(userId ? pendingAttendance(userId).length : 0);
+    refresh();
+    window.addEventListener(QUEUE_EVENT, refresh);
+    return () => window.removeEventListener(QUEUE_EVENT, refresh);
+  }, [userId]);
 
   useEffect(() => {
     listMyGroups()
@@ -84,6 +126,7 @@ export default function Attendance() {
 
   async function loadDaily() {
     setLoadingDaily(true);
+    setOfflineRoster(false);
     try {
       const [groupStudents, records, noticeList] = await Promise.all([
         listMyGroupStudents(groupId),
@@ -92,6 +135,7 @@ export default function Attendance() {
         listMyAbsenceNotices({ group_id: groupId, date }).catch(() => []),
       ]);
       setRoster(groupStudents);
+      cacheRoster(groupId, groupStudents);
       const byStudent = {};
       noticeList.forEach((notice) => {
         (byStudent[notice.student_id] ||= []).push(notice.reason);
@@ -101,9 +145,25 @@ export default function Attendance() {
       records.forEach((record) => {
         map[record.student_id] = record.status;
       });
+      // A register queued offline is newer than what the server has.
+      pendingFor(userId, groupId, date)?.records.forEach((record) => {
+        map[record.student_id] = record.status;
+      });
       setAttendanceMap(map);
     } catch (error) {
-      toast.error(getErrorMessage(error, t("teacher.attendance.loadError")));
+      const cached = isNetworkError(error) ? cachedRoster(groupId) : null;
+      if (cached) {
+        setRoster(cached);
+        setNotices({});
+        const map = {};
+        pendingFor(userId, groupId, date)?.records.forEach((record) => {
+          map[record.student_id] = record.status;
+        });
+        setAttendanceMap(map);
+        setOfflineRoster(true);
+      } else {
+        toast.error(getErrorMessage(error, t("teacher.attendance.loadError")));
+      }
     } finally {
       setLoadingDaily(false);
     }
@@ -134,7 +194,13 @@ export default function Attendance() {
       setDisciplineKey((key) => key + 1);
       await loadDaily();
     } catch (error) {
-      toast.error(getErrorMessage(error, t("teacher.attendance.saveError")));
+      if (isNetworkError(error) && userId) {
+        // Kept on the phone; TeacherLayout sends it when the connection is back.
+        enqueueAttendance({ user_id: userId, group_id: groupId, date, records });
+        toast.success(t("teacher.attendance.savedOffline"));
+      } else {
+        toast.error(getErrorMessage(error, t("teacher.attendance.saveError")));
+      }
     } finally {
       setSaving(false);
     }
@@ -190,6 +256,18 @@ export default function Attendance() {
         </>
       ) : (
       <>
+      {pendingCount > 0 && (
+        <Card padding="p-4" className="flex items-start gap-3">
+          <CloudOff className="mt-0.5 h-5 w-5 shrink-0 text-warning" aria-hidden="true" />
+          <p className="text-sm text-fg-secondary">
+            {t("teacher.attendance.pendingSync", { count: pendingCount })}
+          </p>
+        </Card>
+      )}
+      {offlineRoster && (
+        <p className="px-1 text-xs text-fg-muted">{t("teacher.attendance.offlineRoster")}</p>
+      )}
+
       <UnmarkedBanner
         refreshKey={disciplineKey}
         onPick={(lesson) => {

@@ -48,9 +48,13 @@ export function listMyAbsenceNotices(params) {
     .then((res) => res.data);
 }
 
+// On a weak classroom signal the request would otherwise hang; after the
+// timeout it counts as "no connection" and the register is queued on the
+// phone (utils/attendanceQueue). Marking is an upsert, so a resend after a
+// request that did arrive is harmless.
 export function bulkMarkMyAttendance(payload) {
   return apiClient
-    .post("/api/v1/teacher/attendance/bulk", payload)
+    .post("/api/v1/teacher/attendance/bulk", payload, { timeout: 20000 })
     .then((res) => res.data);
 }
 

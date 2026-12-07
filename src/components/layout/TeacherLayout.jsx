@@ -17,7 +17,15 @@ import { useAuth } from "../../context/AuthContext";
 import { useTenantModules } from "../../context/TenantModulesContext";
 import SubscriptionExpired from "../../pages/SubscriptionExpired";
 import { TEACHER_NAV_ITEMS, teacherRouteTitle } from "../../constants/teacherNav";
-import { getChatUnreadCount, getMyAttendanceDiscipline } from "../../api/teacher";
+import {
+  bulkMarkMyAttendance,
+  getChatUnreadCount,
+  getMyAttendanceDiscipline,
+} from "../../api/teacher";
+import { flushAttendance } from "../../utils/attendanceQueue";
+import { getErrorMessage } from "../../utils/apiError";
+import { formatDate } from "../../utils/format";
+import { toast } from "../ui/Toast";
 import { prefetchAllRoutes, prefetchRoute } from "../../utils/prefetch";
 import { SUPPORT_URL, openSupport } from "../../utils/support";
 import { cn } from "../../utils/cn";
@@ -85,6 +93,36 @@ export default function TeacherLayout() {
 
   const canChat = hasPermission("teacher_cabinet.chat");
   const canAttendance = hasPermission("teacher_cabinet.attendance");
+
+  // Registers saved without a connection (see utils/attendanceQueue) go out
+  // on app start and whenever the phone comes back online.
+  const userId = user?.id;
+  useEffect(() => {
+    if (!userId || !canAttendance) return undefined;
+    let running = false;
+    const sync = async () => {
+      if (running) return;
+      running = true;
+      try {
+        const { sent, rejected } = await flushAttendance(userId, bulkMarkMyAttendance);
+        if (sent.length) toast.success(t("teacher.attendance.syncSent", { count: sent.length }));
+        rejected.forEach(({ entry, error }) =>
+          toast.error(
+            t("teacher.attendance.syncRejected", {
+              date: formatDate(entry.date),
+              reason: getErrorMessage(error, t("teacher.attendance.saveError")),
+            }),
+          ),
+        );
+      } finally {
+        running = false;
+      }
+    };
+    sync();
+    window.addEventListener("online", sync);
+    return () => window.removeEventListener("online", sync);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [userId, canAttendance]);
 
   // Refreshed on every page change, so the badge drops as soon as a register
   // is saved and the teacher moves on.
