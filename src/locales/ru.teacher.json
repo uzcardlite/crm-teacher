@@ -126,7 +126,8 @@
       "tabs": {
         "students": "Ученики",
         "payments": "Оплаты",
-        "attendance": "Посещаемость"
+        "attendance": "Посещаемость",
+        "plan": "План"
       },
       "guide": {
         "tabsTitle": "Страница группы",
@@ -586,6 +587,34 @@
       "fullyPaid": "полностью",
       "debt": "долг {{amount}}",
       "hint": "Суммы по этой группе за выбранный месяц. Доля примерная: итоговую зарплату считает центр."
+    },
+    "lessonPlan": {
+      "loadError": "Не удалось загрузить план",
+      "saveError": "Не удалось сохранить план",
+      "emptyTitle": "Плана пока нет",
+      "emptyDescription": "Запишите темы уроков по порядку — на каждом уроке будет видно, какая тема.",
+      "add": "Добавить темы",
+      "addTitle": "Добавить темы",
+      "bulkLabel": "Темы — по одной в строке",
+      "bulkPlaceholder": "Введение. Алфавит\nPresent Simple\nPast Simple",
+      "bulkHint_one": "Добавится {{count}} тема, начиная с урока {{from}}",
+      "bulkHint_few": "Добавятся {{count}} темы, начиная с урока {{from}}",
+      "bulkHint_many": "Добавятся {{count}} тем, начиная с урока {{from}}",
+      "bulkHint_other": "Добавятся {{count}} темы, начиная с урока {{from}}",
+      "added_one": "Добавлена {{count}} тема",
+      "added_few": "Добавлено {{count}} темы",
+      "added_many": "Добавлено {{count}} тем",
+      "added_other": "Добавлено {{count}} темы",
+      "count_one": "{{count}} урок",
+      "count_few": "{{count}} урока",
+      "count_many": "{{count}} уроков",
+      "count_other": "{{count}} урока",
+      "editTitle": "Урок {{number}}",
+      "topicLabel": "Тема",
+      "notesLabel": "Заметка (упражнения, страницы)",
+      "delete": "Убрать урок из плана",
+      "deleteWarning": "Номера следующих уроков сдвинутся на один.",
+      "deleteConfirm": "Удалить"
     }
   }
 }

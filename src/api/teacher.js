@@ -267,3 +267,28 @@ export function getMyGroupFinance(groupId, month) {
     .get(`/api/v1/teacher/groups/${groupId}/finance`, { params: month ? { month } : {} })
     .then((res) => res.data);
 }
+
+// --- Lesson plan (ish reja): the same rows the Ustoz bot writes ----------
+
+export function listMyLessonPlans(groupId) {
+  return apiClient
+    .get(`/api/v1/teacher/groups/${groupId}/lesson-plans`)
+    .then((res) => res.data);
+}
+
+// Appends topics after the last lesson; resolves to the whole plan.
+export function addMyLessonPlans(groupId, topics) {
+  return apiClient
+    .post(`/api/v1/teacher/groups/${groupId}/lesson-plans`, { topics })
+    .then((res) => res.data);
+}
+
+export function updateMyLessonPlan(planId, payload) {
+  return apiClient
+    .put(`/api/v1/teacher/lesson-plans/${planId}`, payload)
+    .then((res) => res.data);
+}
+
+export function deleteMyLessonPlan(planId) {
+  return apiClient.delete(`/api/v1/teacher/lesson-plans/${planId}`);
+}

@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Wallet } from "lucide-react";
 import { getMyGroupFinance, listMyGroups } from "../../api/teacher";
 import MonthGrid from "../../components/attendance/MonthGrid";
+import LessonPlanTab from "../../components/teacher/LessonPlanTab";
 import Avatar from "../../components/ui/Avatar";
 import EmptyState from "../../components/ui/EmptyState";
 import FirstVisitGuide from "../../components/ui/FirstVisitGuide";
@@ -168,6 +169,7 @@ export default function GroupDetail() {
   const tabs = [
     { value: "students", label: t("teacher.groupDetail.tabs.students") },
     ...(canAttendance ? [{ value: "attendance", label: t("teacher.groupDetail.tabs.attendance") }] : []),
+    { value: "plan", label: t("teacher.groupDetail.tabs.plan") },
   ];
   const tab = tabs.some((item) => item.value === searchParams.get("tab")) ? searchParams.get("tab") : "students";
 
@@ -190,9 +192,10 @@ export default function GroupDetail() {
         onChange={(value) => setSearchParams({ tab: value }, { replace: true })}
         ariaLabel={group?.name}
       />
-      <MonthSwitcher value={month} onChange={setMonth} />
+      {tab !== "plan" && <MonthSwitcher value={month} onChange={setMonth} />}
       {tab === "students" && <StudentsTab groupId={groupId} month={month} />}
       {tab === "attendance" && <MonthGrid groupId={groupId} month={month} />}
+      {tab === "plan" && <LessonPlanTab groupId={groupId} />}
 
       <FirstVisitGuide
         id="group-detail-v2"

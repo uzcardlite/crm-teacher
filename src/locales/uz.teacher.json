@@ -126,7 +126,8 @@
       "tabs": {
         "students": "O'quvchilar",
         "payments": "To'lovlar",
-        "attendance": "Davomat"
+        "attendance": "Davomat",
+        "plan": "Ish reja"
       },
       "guide": {
         "tabsTitle": "Guruh sahifasi",
@@ -586,6 +587,34 @@
       "fullyPaid": "to'liq",
       "debt": "qarz {{amount}}",
       "hint": "Summalar shu guruh va tanlangan oy bo'yicha. Ulush taxminiy: yakuniy oylikni markaz hisoblaydi."
+    },
+    "lessonPlan": {
+      "loadError": "Ish rejani yuklab bo'lmadi",
+      "saveError": "Ish rejani saqlab bo'lmadi",
+      "emptyTitle": "Ish reja hali yo'q",
+      "emptyDescription": "Darslar mavzusini tartib bilan yozing — har darsda qaysi mavzu ekanini ko'rib turasiz.",
+      "add": "Mavzu qo'shish",
+      "addTitle": "Mavzular qo'shish",
+      "bulkLabel": "Mavzular — har qatorga bitta",
+      "bulkPlaceholder": "Kirish. Alifbo\nPresent Simple\nPast Simple",
+      "bulkHint_one": "{{from}}-darsdan boshlab {{count}} ta mavzu qo'shiladi",
+      "bulkHint_few": "{{from}}-darsdan boshlab {{count}} ta mavzu qo'shiladi",
+      "bulkHint_many": "{{from}}-darsdan boshlab {{count}} ta mavzu qo'shiladi",
+      "bulkHint_other": "{{from}}-darsdan boshlab {{count}} ta mavzu qo'shiladi",
+      "added_one": "{{count}} ta mavzu qo'shildi",
+      "added_few": "{{count}} ta mavzu qo'shildi",
+      "added_many": "{{count}} ta mavzu qo'shildi",
+      "added_other": "{{count}} ta mavzu qo'shildi",
+      "count_one": "{{count}} ta dars",
+      "count_few": "{{count}} ta dars",
+      "count_many": "{{count}} ta dars",
+      "count_other": "{{count}} ta dars",
+      "editTitle": "{{number}}-dars",
+      "topicLabel": "Mavzu",
+      "notesLabel": "Izoh (mashqlar, sahifalar)",
+      "delete": "Darsni rejadan o'chirish",
+      "deleteWarning": "Keyingi darslar raqami bittaga suriladi.",
+      "deleteConfirm": "O'chirish"
     }
   }
 }
