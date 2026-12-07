@@ -345,3 +345,21 @@ export function saveHomeworkMarks(homeworkId, marks) {
     .put(`/api/v1/teacher/homework/${homeworkId}/marks`, { marks })
     .then((res) => res.data);
 }
+
+// --- Staff-only notes on a student (never shown to parents) ----------------
+
+export function listStudentNotes(studentId) {
+  return apiClient.get(`/api/v1/teacher/students/${studentId}/notes`).then((res) => res.data);
+}
+
+export function addStudentNote(studentId, body) {
+  return apiClient
+    .post(`/api/v1/teacher/students/${studentId}/notes`, { body })
+    .then((res) => res.data);
+}
+
+export function deleteStudentNote(studentId, noteId) {
+  return apiClient
+    .delete(`/api/v1/teacher/students/${studentId}/notes/${noteId}`)
+    .then((res) => res.data);
+}

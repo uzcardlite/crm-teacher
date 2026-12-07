@@ -667,6 +667,19 @@
       "allDone": "Qolganlari bajardi",
       "done": "Bajardi",
       "notDone": "Bajarmadi"
+    },
+    "studentNotes": {
+      "title": "Ichki izohlar",
+      "hint": "Faqat siz va markaz ma'muriyati ko'radi — ota-onaga ko'rinmaydi.",
+      "placeholder": "Masalan: o'qishda sekin, onasi bilan gaplashildi",
+      "add": "Qo'shish",
+      "empty": "Hali izoh yo'q",
+      "delete": "Izohni o'chirish",
+      "added": "Izoh qo'shildi",
+      "deleted": "Izoh o'chirildi",
+      "loadError": "Izohlarni yuklab bo'lmadi",
+      "saveError": "Izohni saqlab bo'lmadi",
+      "deleteError": "Izohni o'chirib bo'lmadi"
     }
   }
 }

@@ -27,6 +27,7 @@ import Modal from "../../components/ui/Modal";
 import Select from "../../components/ui/Select";
 import Skeleton from "../../components/ui/Skeleton";
 import Textarea from "../../components/ui/Textarea";
+import StudentNotesCard from "../../components/teacher/StudentNotesCard";
 import { toast } from "../../components/ui/Toast";
 import { getErrorMessage } from "../../utils/apiError";
 import { formatDate } from "../../utils/format";
@@ -374,6 +375,8 @@ export default function StudentDetail() {
               </button>
             </div>
           </div>
+
+          <StudentNotesCard studentId={studentId} />
         </>
       )}
 
