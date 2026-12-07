@@ -319,3 +319,29 @@ export function withdrawLessonRequest(id) {
     .post(`/api/v1/teacher/lesson-requests/${id}/withdraw`)
     .then((res) => res.data);
 }
+
+// --- Homework: one picture and the per-student check ----------------------
+
+export function uploadHomeworkAttachment(homeworkId, file) {
+  const body = new FormData();
+  body.append("file", file, file.name || "homework.jpg");
+  return apiClient
+    .post(`/api/v1/teacher/homework/${homeworkId}/attachment`, body)
+    .then((res) => res.data);
+}
+
+export function deleteHomeworkAttachment(homeworkId) {
+  return apiClient
+    .delete(`/api/v1/teacher/homework/${homeworkId}/attachment`)
+    .then((res) => res.data);
+}
+
+export function getHomeworkMarks(homeworkId) {
+  return apiClient.get(`/api/v1/teacher/homework/${homeworkId}/marks`).then((res) => res.data);
+}
+
+export function saveHomeworkMarks(homeworkId, marks) {
+  return apiClient
+    .put(`/api/v1/teacher/homework/${homeworkId}/marks`, { marks })
+    .then((res) => res.data);
+}

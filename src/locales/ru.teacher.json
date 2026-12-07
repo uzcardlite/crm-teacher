@@ -249,7 +249,13 @@
       "deleteConfirm": "Удалить это задание?",
       "statusUpcoming": "Есть срок",
       "statusDueSoon": "Скоро",
-      "statusOverdue": "Просрочено"
+      "statusOverdue": "Просрочено",
+      "photoAdd": "Прикрепить фото (страница учебника, лист)",
+      "photoRemove": "Убрать фото",
+      "photoAlt": "Фото задания",
+      "photoError": "Задание сохранено, но фото загрузить не удалось",
+      "check": "Отметить, кто сделал",
+      "checkedCount": "Сделали: {{done}} / {{total}}"
     },
     "behaviour": {
       "groupsError": "Не удалось загрузить группы",
@@ -653,6 +659,14 @@
         "rejected": "Отклонено",
         "withdrawn": "Отозван"
       }
+    },
+    "homeworkCheck": {
+      "loadError": "Не удалось загрузить список",
+      "saveError": "Не удалось сохранить",
+      "saved": "Отмечено — родители увидят в портале",
+      "allDone": "Остальные сделали",
+      "done": "Сделал",
+      "notDone": "Не сделал"
     }
   }
 }

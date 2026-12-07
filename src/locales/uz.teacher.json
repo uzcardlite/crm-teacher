@@ -249,7 +249,13 @@
       "deleteConfirm": "Bu vazifani o'chirmoqchimisiz?",
       "statusUpcoming": "Muddati bor",
       "statusDueSoon": "Yaqin",
-      "statusOverdue": "Muddati o'tgan"
+      "statusOverdue": "Muddati o'tgan",
+      "photoAdd": "Rasm biriktirish (darslik sahifasi, varaq)",
+      "photoRemove": "Rasmni olib tashlash",
+      "photoAlt": "Vazifa rasmi",
+      "photoError": "Vazifa saqlandi, lekin rasmni yuklab bo'lmadi",
+      "check": "Kim bajardi — belgilash",
+      "checkedCount": "Bajardi: {{done}} / {{total}}"
     },
     "behaviour": {
       "groupsError": "Guruhlarni yuklab bo'lmadi",
@@ -653,6 +659,14 @@
         "rejected": "Rad etildi",
         "withdrawn": "Qaytarib olindi"
       }
+    },
+    "homeworkCheck": {
+      "loadError": "Ro'yxatni yuklab bo'lmadi",
+      "saveError": "Saqlab bo'lmadi",
+      "saved": "Belgilandi — ota-onalar portalda ko'radi",
+      "allDone": "Qolganlari bajardi",
+      "done": "Bajardi",
+      "notDone": "Bajarmadi"
     }
   }
 }
