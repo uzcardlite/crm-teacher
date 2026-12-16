@@ -41,10 +41,15 @@ jobs:
         with:
           packages: platform-tools
 
-      - name: Build web assets
-        run: npm run build
+      # Google Play build first: VITE_DISTRIBUTION=play hides the in-app
+      # "download the new APK" banner (Play policy forbids self-updating outside
+      # the store). public/ also holds the website's direct-download ustoz.apk;
+      # left in dist it would be packed inside the app itself.
+      - name: Build web assets (Google Play AAB)
+        run: npm run build && rm -f dist/ustoz.apk dist/app-version.json
         env:
           VITE_API_URL: https://api.ncrm.uz
+          VITE_DISTRIBUTION: play
 
       - name: Add Capacitor Android platform
         run: npx cap add android
@@ -79,10 +84,30 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x android/gradlew
 
-      - name: Build signed release APK + AAB
+      - name: Build signed release (Google Play AAB)
         working-directory: android
         run: >
-          ./gradlew assembleRelease bundleRelease
+          ./gradlew bundleRelease
+          -Pandroid.injected.signing.store.file="$RUNNER_TEMP/upload.keystore"
+          -Pandroid.injected.signing.store.password="$ANDROID_KEYSTORE_PASSWORD"
+          -Pandroid.injected.signing.key.alias="$ANDROID_KEY_ALIAS"
+          -Pandroid.injected.signing.key.password="$ANDROID_KEY_PASSWORD"
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+
+      # Direct / Telegram APK keeps the update banner (it has no store to
+      # update it).
+      - name: Build web assets (direct / Telegram APK)
+        run: npm run build && rm -f dist/ustoz.apk dist/app-version.json && npx cap sync android
+        env:
+          VITE_API_URL: https://api.ncrm.uz
+
+      - name: Build signed release (direct / Telegram APK)
+        working-directory: android
+        run: >
+          ./gradlew assembleRelease
           -Pandroid.injected.signing.store.file="$RUNNER_TEMP/upload.keystore"
           -Pandroid.injected.signing.store.password="$ANDROID_KEYSTORE_PASSWORD"
           -Pandroid.injected.signing.key.alias="$ANDROID_KEY_ALIAS"

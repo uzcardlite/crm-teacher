@@ -23,6 +23,8 @@ function cmp(a, b) {
 //    invites the teacher to update.
 //  • Old app (still loading ustoz.ncrm.uz remotely): invites them to install
 //    the new official app instead.
+// The Google Play build (VITE_DISTRIBUTION=play) sees neither: Play updates it,
+// and Play policy forbids apps from pointing to an APK outside the store.
 // A browser tab sees neither. Dismissible; re-appears next launch.
 export default function UpdateGate() {
   const [info, setInfo] = useState(null); // {url, notes}
@@ -32,6 +34,7 @@ export default function UpdateGate() {
   useEffect(() => {
     const cap = typeof window !== "undefined" ? window.Capacitor : undefined;
     if (!cap?.isNativePlatform?.()) return; // only inside the app
+    if (import.meta.env.VITE_DISTRIBUTION === "play") return;
     const remote = /ustoz\.ncrm\.uz/i.test(window.location.hostname);
 
     let alive = true;
