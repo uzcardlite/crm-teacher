@@ -63,19 +63,19 @@ body {
   align-items: center;
   justify-content: center;
   gap: 20px;
-  background: #F5A623;
+  background: #FFFFFF;
   transition: opacity 0.5s ease;
 }
 .splash--out { opacity: 0; pointer-events: none; }
 .splash__logo {
   width: 104px;
   height: 104px;
-  filter: drop-shadow(0 10px 24px rgba(133, 79, 11, 0.35));
+  filter: drop-shadow(0 10px 24px rgba(30, 64, 175, 0.25));
   animation: splashPop 0.75s cubic-bezier(0.18, 0.8, 0.24, 1) both;
 }
-.splash__logo svg { width: 100%; height: 100%; display: block; }
+.splash__logo img { width: 100%; height: 100%; display: block; object-fit: contain; }
 .splash__title {
-  color: #fff;
+  color: #1E3A8A;
   font-weight: 800;
   font-size: 27px;
   letter-spacing: 1px;
