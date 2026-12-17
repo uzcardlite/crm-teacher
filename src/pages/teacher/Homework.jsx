@@ -189,7 +189,7 @@ export default function Homework() {
         </Select>
 
         {groupId && (
-          <Button variant="secondary" className="w-full" onClick={openCreateModal}>
+          <Button className="h-12 w-full text-[15px]" onClick={openCreateModal}>
             <Plus size={16} />
             {t("teacher.homework.newHomework")}
           </Button>

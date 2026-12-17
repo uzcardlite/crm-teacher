@@ -351,17 +351,17 @@ export default function Recognition() {
       ) : (
         <>
           {TABS.length > 1 && (
-            <div className="flex gap-1 rounded-btn bg-surface-sunken p-1">
+            <div className="flex gap-1 rounded-full bg-surface p-1 shadow-card">
               {TABS.map((item) => (
                 <button
                   key={item.key}
                   type="button"
                   onClick={() => setTab(item.key)}
                   className={cn(
-                    "flex-1 rounded-btn px-3 py-2 text-sm font-medium transition-colors",
+                    "flex-1 rounded-full px-3 py-2 text-sm font-medium transition-colors",
                     tab === item.key
-                      ? "bg-surface text-fg shadow-card"
-                      : "text-fg-muted hover:text-fg",
+                      ? "bg-ink font-semibold text-white dark:bg-primary"
+                      : "text-fg-secondary hover:text-fg",
                   )}
                 >
                   {item.label}
