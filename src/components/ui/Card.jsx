@@ -18,7 +18,7 @@ export default function Card({
   return (
     <div
       className={cn(
-        "rounded-card border border-line shadow-card",
+        "rounded-card shadow-card",
         !hasCustomBackground && "bg-surface",
         // Interactive cards lift softly — never `hover:shadow-md`.
         hoverable && "transition-shadow hover:shadow-card-hover",

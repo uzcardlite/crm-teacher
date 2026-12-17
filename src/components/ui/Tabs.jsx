@@ -7,7 +7,7 @@ export default function Tabs({ tabs, value, onChange, className }) {
         // inline-flex, not flex: the pill background must hug however many
         // tabs there are. A page that genuinely wants it full-width (e.g.
         // Students.jsx's status filter) already passes an explicit w-full.
-        "inline-flex items-center gap-1 overflow-x-auto rounded-btn bg-surface-sunken p-1",
+        "inline-flex items-center gap-1 overflow-x-auto rounded-full bg-surface p-1 shadow-card",
         className,
       )}
     >
@@ -17,9 +17,9 @@ export default function Tabs({ tabs, value, onChange, className }) {
           type="button"
           onClick={() => onChange(tab.key)}
           className={cn(
-            "flex-shrink-0 rounded-btn px-3 py-1.5 text-sm font-medium transition-colors",
+            "flex-shrink-0 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors",
             value === tab.key
-              ? "bg-surface text-fg shadow-sm"
+              ? "bg-ink font-semibold text-white dark:bg-primary"
               : "text-fg-muted hover:text-fg-secondary",
           )}
         >

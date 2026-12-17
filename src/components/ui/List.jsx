@@ -9,7 +9,7 @@ export function GroupedList({ title, action, className, children }) {
     <section className={cn("space-y-2", className)}>
       {(title || action) && (
         <div className="flex items-baseline justify-between px-1">
-          {title && <h2 className="text-[13px] font-medium uppercase tracking-wide text-fg-muted">{title}</h2>}
+          {title && <h2 className="font-display text-lg font-semibold text-fg">{title}</h2>}
           {action}
         </div>
       )}

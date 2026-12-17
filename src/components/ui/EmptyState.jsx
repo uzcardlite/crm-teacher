@@ -35,7 +35,7 @@ export default function EmptyState({
       {Icon && (
         <span
           className={cn(
-            "relative flex items-center justify-center rounded-full bg-surface-sunken text-fg-muted",
+            "relative flex items-center justify-center rounded-full bg-tint-blue-bg text-tint-blue-fg",
             styles.icon,
           )}
         >

@@ -45,6 +45,9 @@ const SETTINGS_PATH = "/teacher/settings";
 const UNREAD_POLL_MS = 12000;
 // The raised centre button of the dock: the teacher's most frequent action.
 const CENTER_PATH = "/teacher/attendance";
+// Round white header buttons with a soft shadow (CRM web top bar).
+const HEADER_ICON_BTN =
+  "flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-surface text-fg-secondary shadow-card transition-colors hover:text-fg";
 
 // Mobile-first cabinet shell: a sticky light header + a page container + a
 // fixed bottom tab-bar (there is no desktop sidebar). The whole cabinet is
@@ -211,25 +214,25 @@ export default function TeacherLayout() {
   const isDark = resolveTheme(theme) === "dark";
 
   const drawerRowClass =
-    "flex w-full items-center gap-3 px-4 py-3 text-sm font-medium transition-colors";
+    "flex w-full items-center gap-3 rounded-btn px-3 py-3 text-sm font-medium transition-colors";
 
   return (
     // Transparent root so the ambient corner-glows painted on body::before show
     // through the gaps between cards (see index.css). Surfaces paint their own
     // backgrounds on top.
     <div className="min-h-dvh">
-      <header className="sticky top-0 z-30 flex items-center justify-between gap-2 border-b border-line bg-background/85 px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] backdrop-blur-xl">
+      <header className="sticky top-0 z-30 flex items-center justify-between gap-2 bg-background/90 px-4 pb-2.5 pt-[max(0.75rem,env(safe-area-inset-top))] backdrop-blur-xl">
         <div className="flex min-w-0 items-center gap-2.5">
           <button
             type="button"
             onClick={() => setMenuOpen(true)}
             aria-label={t("teacher.nav.more")}
-            className="u-press-sm -ml-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-fg-muted hover:bg-surface-sunken"
+            className={cn(HEADER_ICON_BTN, "u-press-sm")}
           >
             <Menu size={20} />
           </button>
           {teacherRouteTitle(location.pathname, t) && (
-            <h1 className="truncate text-base font-semibold text-fg">
+            <h1 className="truncate font-display text-lg font-semibold text-fg">
               {teacherRouteTitle(location.pathname, t)}
             </h1>
           )}
@@ -248,7 +251,7 @@ export default function TeacherLayout() {
                   ? t("teacher.chatButton.ariaUnread", { count: unreadCount })
                   : t("teacher.chatButton.aria")
               }
-              className="u-press relative flex items-center gap-1.5 rounded-full bg-surface-sunken py-1.5 pl-3 pr-3.5 text-fg hover:bg-line"
+              className="u-press relative flex h-11 items-center gap-1.5 rounded-full bg-surface pl-3.5 pr-4 text-fg shadow-card transition-shadow hover:shadow-card-hover"
             >
               <MessageCircle size={18} />
               <span className="text-sm font-semibold">{t("teacher.chatButton.label")}</span>
@@ -261,9 +264,9 @@ export default function TeacherLayout() {
             type="button"
             onClick={() => setMenuOpen(true)}
             aria-label={user?.full_name}
-            className="u-press-sm flex items-center rounded-full hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="u-press-sm flex items-center rounded-full shadow-card hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
-            <Avatar photoUrl={user?.photo_url} name={user?.full_name} size="sm" />
+            <Avatar photoUrl={user?.photo_url} name={user?.full_name} size="header" />
           </button>
         </div>
       </header>
@@ -273,31 +276,31 @@ export default function TeacherLayout() {
       {menuOpen && (
         <div className="fixed inset-0 z-50">
           <div
-            className="absolute inset-0 bg-black/40"
+            className="absolute inset-0 bg-ink/40"
             onClick={() => setMenuOpen(false)}
           />
-          <div className="absolute inset-y-0 left-0 flex w-72 max-w-[85%] flex-col bg-surface shadow-card">
-            {/* Profile header: a quiet grey panel with the teacher's identity. */}
-            <div className="relative overflow-hidden border-b border-line bg-surface-sunken px-4 pb-4 pt-[max(1rem,env(safe-area-inset-top))] text-fg">
+          <div className="absolute inset-y-0 left-0 flex w-72 max-w-[85%] flex-col rounded-r-card bg-surface shadow-card-hover">
+            {/* Profile header: the dark navy plaque with the teacher's identity. */}
+            <div className="relative m-3 mb-1 overflow-hidden rounded-card bg-ink px-4 pb-4 pt-4 text-white mt-[max(0.75rem,env(safe-area-inset-top))]">
               <div className="flex items-start justify-between">
                 <Avatar photoUrl={user?.photo_url} name={user?.full_name} size="lg" />
                 <button
                   type="button"
                   onClick={() => setMenuOpen(false)}
                   aria-label={t("teacher.nav.close")}
-                  className="flex h-9 w-9 items-center justify-center rounded-full text-fg-muted transition-colors hover:bg-line"
+                  className="flex h-9 w-9 items-center justify-center rounded-full text-white/70 transition-colors hover:bg-white/10"
                 >
                   <X size={18} />
                 </button>
               </div>
-              <p className="mt-3 truncate text-base font-semibold">{user?.full_name}</p>
-              <p className="truncate text-xs text-fg-muted">
+              <p className="mt-3 truncate font-display text-lg font-semibold">{user?.full_name}</p>
+              <p className="truncate text-xs text-white/60">
                 {t("profile.roles.teacher")}
               </p>
             </div>
 
             {moreTabs.length > 0 && (
-              <div className="border-b border-line py-2">
+              <div className="space-y-0.5 border-b border-line px-2 py-2">
                 {moreTabs.map((item) => (
                   <NavLink
                     key={item.to}
@@ -307,7 +310,7 @@ export default function TeacherLayout() {
                       cn(
                         drawerRowClass,
                         isActive
-                          ? "bg-surface-sunken font-semibold text-fg"
+                          ? "bg-tint-blue-bg font-semibold text-accent-dark"
                           : "text-fg-secondary hover:bg-surface-sunken",
                       )
                     }
@@ -319,7 +322,7 @@ export default function TeacherLayout() {
               </div>
             )}
 
-            <div className="flex-1 overflow-y-auto py-2">
+            <div className="flex-1 space-y-0.5 overflow-y-auto px-2 py-2">
               <NavLink
                 to={SETTINGS_PATH}
                 onMouseEnter={() => prefetchRoute(SETTINGS_PATH)}
@@ -327,7 +330,7 @@ export default function TeacherLayout() {
                   cn(
                     drawerRowClass,
                     isActive
-                      ? "bg-accent-light/20 text-accent-dark"
+                      ? "bg-tint-blue-bg font-semibold text-accent-dark"
                       : "text-fg-secondary hover:bg-surface-sunken",
                   )
                 }
@@ -393,7 +396,7 @@ export default function TeacherLayout() {
               </button>
             </div>
 
-            <div className="border-t border-line py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
+            <div className="border-t border-line px-2 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
               <button
                 type="button"
                 onClick={handleLogout}
@@ -423,7 +426,7 @@ export default function TeacherLayout() {
       >
         <nav
           aria-label={t("teacher.nav.more")}
-          className="pointer-events-auto mx-auto grid h-[66px] max-w-lg items-center rounded-[22px] border border-line bg-surface/90 shadow-dock backdrop-blur-xl"
+          className="pointer-events-auto mx-auto grid h-[68px] max-w-lg items-center rounded-card bg-surface/95 shadow-dock backdrop-blur-xl"
           style={{ gridTemplateColumns: `repeat(${Math.max(primaryTabs.length, 1)}, minmax(0, 1fr))` }}
         >
           {primaryTabs.map((item) => {
@@ -441,8 +444,8 @@ export default function TeacherLayout() {
                     <>
                       <span
                         className={cn(
-                          "relative -mt-7 flex h-[58px] w-[58px] items-center justify-center rounded-full border-4 border-background bg-primary text-primary-fg transition-shadow",
-                          isActive && "ring-2 ring-accent ring-offset-2 ring-offset-background",
+                          "relative -mt-7 flex h-[58px] w-[58px] items-center justify-center rounded-full border-4 border-background bg-primary text-primary-fg shadow-dock-center transition-shadow",
+                          isActive && "ring-2 ring-accent/30",
                         )}
                       >
                         <item.icon size={24} strokeWidth={2.2} />
@@ -455,7 +458,7 @@ export default function TeacherLayout() {
                       <span
                         className={cn(
                           "mt-0.5 text-[11px]",
-                          isActive ? "font-semibold text-fg" : "font-medium text-fg-muted",
+                          isActive ? "font-semibold text-accent-dark" : "font-medium text-fg-muted",
                         )}
                       >
                         {label}
@@ -473,7 +476,7 @@ export default function TeacherLayout() {
                 className={({ isActive }) =>
                   cn(
                     "u-press-sm relative flex h-[60px] min-w-0 flex-col items-center justify-center gap-1 transition-colors",
-                    isActive ? "text-fg" : "text-fg-faint hover:text-fg-secondary",
+                    isActive ? "text-accent-dark" : "text-fg-muted hover:text-fg-secondary",
                   )
                 }
               >

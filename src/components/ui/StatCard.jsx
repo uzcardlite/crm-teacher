@@ -2,16 +2,32 @@ import { Lock, TrendingDown, TrendingUp } from "lucide-react";
 import Card from "./Card";
 import { cn } from "../../utils/cn";
 
-// Cards stay neutral; the variant only tints the small icon tile (the way
-// system settings colour their icons), so colour still carries meaning.
+// Yangi dizayn: a coloured variant paints the whole card in its pastel tint
+// with the figure in the deep shade of the same hue; `plain` stays white.
+const CARD_TONES = {
+  blue: "bg-tint-blue-bg",
+  green: "bg-tint-green-bg",
+  orange: "bg-tint-orange-bg",
+  purple: "bg-tint-purple-bg",
+  rose: "bg-tint-rose-bg",
+  teal: "bg-tint-teal-bg",
+};
+const FIGURE_TONES = {
+  blue: "text-tint-blue-fg",
+  green: "text-tint-green-fg",
+  orange: "text-tint-orange-fg",
+  purple: "text-tint-purple-fg",
+  rose: "text-tint-rose-fg",
+  teal: "text-tint-teal-fg",
+};
 const ICON_TONES = {
   plain: "bg-surface-sunken text-fg-secondary",
-  blue: "bg-info text-white",
-  green: "bg-success text-white",
-  orange: "bg-accent text-accent-fg",
-  purple: "bg-purple text-white",
-  rose: "bg-danger text-white",
-  teal: "bg-secondary text-white",
+  blue: "bg-surface/70 text-tint-blue-fg",
+  green: "bg-surface/70 text-tint-green-fg",
+  orange: "bg-surface/70 text-tint-orange-fg",
+  purple: "bg-surface/70 text-tint-purple-fg",
+  rose: "bg-surface/70 text-tint-rose-fg",
+  teal: "bg-surface/70 text-tint-teal-fg",
 };
 
 // `value` is free-form: a number, a preformatted string, or an em dash when
@@ -39,6 +55,7 @@ export default function StatCard({
       onClick={onClick}
       className={cn(
         "relative overflow-hidden flex flex-col",
+        !locked && CARD_TONES[variant],
         compact ? "gap-2" : "gap-3",
         onClick && "u-press cursor-pointer hover:shadow-card-hover",
         className,
@@ -79,7 +96,8 @@ export default function StatCard({
           <>
             <p
               className={cn(
-                "font-semibold tabular-nums tracking-tight text-fg",
+                "font-display font-bold tabular-nums tracking-tight",
+                FIGURE_TONES[variant] ?? "text-fg",
                 compact ? "text-xl" : "text-3xl",
               )}
             >

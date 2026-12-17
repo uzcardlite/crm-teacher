@@ -18,7 +18,7 @@ export default function MonthSwitcher({ value, onChange }) {
       <button type="button" onClick={() => shift(-1)} aria-label={t("teacher.month.prev")} className="flex h-11 w-11 items-center justify-center text-fg-secondary">
         <ChevronLeft size={20} />
       </button>
-      <span className="text-[15px] font-semibold text-fg">
+      <span className="font-display text-base font-semibold text-fg">
         {names[m - 1]} {y}
       </span>
       <button type="button" onClick={() => shift(1)} aria-label={t("teacher.month.next")} className="flex h-11 w-11 items-center justify-center text-fg-secondary">

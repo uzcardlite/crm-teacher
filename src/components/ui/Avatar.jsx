@@ -4,10 +4,12 @@ import { initials } from "../../utils/format";
 import { cn } from "../../utils/cn";
 
 // Single avatar treatment for the whole app: photo when there is one,
-// initials on `bg-accent-light` otherwise. There is no gray variant.
+// initials on a soft blue tint otherwise. There is no gray variant.
 const SIZE_STYLES = {
   sm: "h-8 w-8 text-xs",
   md: "h-10 w-10 text-sm",
+  // Matches the round 44px header buttons.
+  header: "h-11 w-11 text-sm",
   lg: "h-16 w-16 text-lg",
   xl: "h-24 w-24 text-2xl",
 };
@@ -45,7 +47,7 @@ export default function Avatar({ photoUrl, name, size = "md", zoomOnHover = fals
         onFocus={zoomOnHover ? openZoom : undefined}
         onBlur={zoomOnHover ? closeZoom : undefined}
         className={cn(
-          "inline-flex flex-shrink-0 items-center justify-center overflow-hidden rounded-full bg-accent-light font-semibold text-accent-dark",
+          "inline-flex flex-shrink-0 items-center justify-center overflow-hidden rounded-full bg-tint-blue-bg font-semibold text-tint-blue-fg",
           sizeClass,
           zoomOnHover &&
             "transition-transform hover:scale-105 focus-visible:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
@@ -76,7 +78,7 @@ export default function Avatar({ photoUrl, name, size = "md", zoomOnHover = fals
               width: ZOOM_DIAMETER,
               height: ZOOM_DIAMETER,
             }}
-            className="pointer-events-none fixed z-50 flex items-center justify-center overflow-hidden rounded-full border-2 border-surface bg-accent-light text-3xl font-semibold text-accent-dark shadow-card-hover transition-shadow"
+            className="pointer-events-none fixed z-50 flex items-center justify-center overflow-hidden rounded-full border-2 border-surface bg-tint-blue-bg text-3xl font-semibold text-tint-blue-fg shadow-card-hover transition-shadow"
           >
             {photoUrl ? (
               <img src={photoUrl} alt="" className="h-full w-full object-cover" />

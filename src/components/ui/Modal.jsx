@@ -58,7 +58,7 @@ export default function Modal({
   // Without this, an ancestor with a lingering transform (e.g. the page-enter
   // animation) becomes the containing block and the dialog drifts up/down.
   return createPortal(
-    <div className="modal-backdrop-in fixed inset-0 z-50 flex items-center justify-center bg-black/55 px-4 py-6 backdrop-blur-md">
+    <div className="modal-backdrop-in fixed inset-0 z-50 flex items-center justify-center bg-ink/50 px-4 py-6 backdrop-blur-md">
       <div
         role="dialog"
         aria-modal="true"
@@ -69,8 +69,8 @@ export default function Modal({
           className,
         )}
       >
-        <div className="sticky top-0 flex items-center justify-between gap-3 rounded-t-card border-b border-line bg-surface px-6 py-4">
-          <h2 id={titleId} className="text-lg font-semibold text-fg">
+        <div className="sticky top-0 flex items-center justify-between gap-3 rounded-t-card border-b border-line bg-surface px-5 py-4">
+          <h2 id={titleId} className="font-display text-lg font-semibold text-fg">
             {title}
           </h2>
           <button
@@ -83,10 +83,10 @@ export default function Modal({
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-6 py-4">{children}</div>
+        <div className="flex-1 overflow-y-auto px-5 py-4">{children}</div>
 
         {footer && (
-          <div className="sticky bottom-0 flex justify-end gap-2 rounded-b-card border-t border-line bg-surface px-6 py-4">
+          <div className="sticky bottom-0 flex justify-end gap-2 rounded-b-card border-t border-line bg-surface px-5 py-4">
             {footer}
           </div>
         )}

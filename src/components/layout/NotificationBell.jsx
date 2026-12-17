@@ -93,20 +93,20 @@ export default function NotificationBell() {
         type="button"
         onClick={toggle}
         aria-label={t("teacher.notifications.title")}
-        className="relative flex h-9 w-9 items-center justify-center rounded-full text-fg-muted transition-colors hover:bg-surface-sunken"
+        className="u-press-sm relative flex h-11 w-11 items-center justify-center rounded-full bg-surface text-fg-secondary shadow-card transition-colors hover:text-fg"
       >
         <Bell size={20} />
         {unread > 0 && (
-          <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-danger px-1 text-[10px] font-bold text-white ring-2 ring-surface">
+          <span className="absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-danger px-1 text-[10px] font-bold text-white ring-2 ring-surface">
             {unread > 9 ? "9+" : unread}
           </span>
         )}
       </button>
 
       {open && (
-        <div className="fixed right-3 top-[3.75rem] z-50 w-[calc(100vw-1.5rem)] max-w-[22rem] overflow-hidden rounded-card border border-line bg-surface-raised shadow-card md:absolute md:right-0 md:top-full md:mt-2 md:w-80">
+        <div className="fixed right-3 top-[3.75rem] z-50 w-[calc(100vw-1.5rem)] max-w-[22rem] overflow-hidden rounded-card bg-surface-raised shadow-card-hover md:absolute md:right-0 md:top-full md:mt-2 md:w-80">
           <div className="flex items-center justify-between border-b border-line px-4 py-3">
-            <span className="text-sm font-semibold text-fg">
+            <span className="font-display text-base font-semibold text-fg">
               {t("teacher.notifications.title")}
             </span>
             {items.length > 0 && (
@@ -125,7 +125,7 @@ export default function NotificationBell() {
                 {items.map((a) => {
                   const fresh = new Date(a.created_at).getTime() > seenAt;
                   return (
-                    <li key={a.id} className={cn("px-4 py-3", fresh && "bg-accent-light/20")}>
+                    <li key={a.id} className={cn("px-4 py-3", fresh && "bg-tint-blue-bg/60")}>
                       <div className="flex items-start gap-2">
                         {fresh && (
                           <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-accent" />
@@ -149,7 +149,7 @@ export default function NotificationBell() {
                                 setOpen(false);
                                 navigate(a.action_path);
                               }}
-                              className="mt-2 inline-flex items-center gap-1.5 rounded-btn bg-accent px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-accent-light"
+                              className="mt-2 inline-flex items-center gap-1.5 rounded-btn bg-accent px-3 py-1.5 text-xs font-medium text-accent-fg transition-colors hover:bg-accent-dark"
                             >
                               {t("teacher.notifications.go")}
                               <ArrowRight size={14} />
