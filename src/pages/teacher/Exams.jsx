@@ -23,7 +23,7 @@ import { toast } from "../../components/ui/Toast";
 import { getErrorMessage } from "../../utils/apiError";
 import { DEFAULT_EXAM_GRADE_MAX } from "../../utils/grading";
 
-const PAGE_CLASS = "mx-auto max-w-lg space-y-4 px-4 pb-24 pt-4";
+const PAGE_CLASS = "mx-auto max-w-lg space-y-4 px-4 pb-24 pt-3";
 // max_score is filled in from the teacher's own exam scale when the modal
 // opens; this is only the shape, and the fallback before that call lands.
 const EMPTY_FORM = { name: "", date: "", max_score: String(DEFAULT_EXAM_GRADE_MAX) };

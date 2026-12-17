@@ -51,7 +51,7 @@ import {
 import { normalizePrefs, orderNavItems } from "../../utils/tabBarPrefs";
 import PageTitle from "../../components/ui/PageTitle";
 
-const PAGE_CLASS = "mx-auto max-w-lg space-y-4 px-4 pb-24 pt-5";
+const PAGE_CLASS = "mx-auto max-w-lg space-y-4 px-4 pb-24 pt-3";
 const APP_VERSION = import.meta.env.VITE_APP_VERSION || "1.0.0";
 
 // Section shell: an icon + title strip over the card body, so the screen reads

@@ -28,7 +28,7 @@ import PageTitle from "../../components/ui/PageTitle";
 import HomeworkCheckModal from "../../components/teacher/HomeworkCheckModal";
 import { shrinkImage } from "../../utils/imageResize";
 
-const PAGE_CLASS = "mx-auto max-w-lg space-y-4 px-4 pb-24 pt-5";
+const PAGE_CLASS = "mx-auto max-w-lg space-y-4 px-4 pb-24 pt-3";
 const EMPTY_FORM = { group_id: "", title: "", description: "", due_date: "" };
 
 export default function Homework() {

@@ -25,7 +25,7 @@ import { formatChatTimestamp } from "../../utils/format";
 import { cn } from "../../utils/cn";
 import PageTitle from "../../components/ui/PageTitle";
 
-const PAGE_CLASS = "mx-auto max-w-lg space-y-4 px-4 pb-24 pt-5";
+const PAGE_CLASS = "mx-auto max-w-lg space-y-4 px-4 pb-24 pt-3";
 
 // Teacher-side chat inbox. Threads are grouped into sections by the student's
 // group (backend denormalizes group_name onto each thread); inside a section

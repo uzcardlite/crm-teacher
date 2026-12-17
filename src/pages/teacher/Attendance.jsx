@@ -41,7 +41,7 @@ const STATUS_CONFIG = {
   absent: { labelKey: "growth.attendance.statusAbsent", activeClass: "bg-danger text-white shadow-card" },
 };
 
-const PAGE_CLASS = "mx-auto max-w-lg space-y-4 px-4 pb-24 pt-5";
+const PAGE_CLASS = "mx-auto max-w-lg space-y-4 px-4 pb-24 pt-3";
 
 // The device's own calendar day — toISOString() is UTC, which in Tashkent
 // still shows yesterday until 05:00.
@@ -231,7 +231,7 @@ export default function Attendance() {
 
   return (
     <div className={PAGE_CLASS}>
-      <PageTitle title={t("teacher.nav.attendance")} subtitle={selectedGroup?.name} />
+      <PageTitle title={t("teacher.nav.attendance")} />
       <Segmented
         options={[
           { value: "day", label: t("teacher.attendance.modeDay") },
@@ -244,7 +244,7 @@ export default function Attendance() {
 
       {mode === "month" ? (
         <>
-          {groups.length > 0 && (
+          {groups.length > 1 && (
             <Segmented
               options={groups.map((group) => ({ value: String(group.id), label: group.name }))}
               value={String(groupId)}
@@ -277,32 +277,15 @@ export default function Attendance() {
         }}
       />
 
-      {/* Group switch: a system-style segmented strip (scrolls when long). */}
-      {groups.length > 0 && (
-        <div
-          role="tablist"
-          aria-label={t("teacher.attendance.groupLabel")}
-          className="flex gap-0.5 overflow-x-auto rounded-[10px] bg-surface-sunken p-0.5"
-        >
-          {groups.map((group) => {
-            const active = String(group.id) === String(groupId);
-            return (
-              <button
-                key={group.id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setGroupId(String(group.id))}
-                className={cn(
-                  "h-9 min-w-[30%] flex-1 shrink-0 truncate rounded-lg px-3 text-[13px] transition-colors",
-                  active ? "bg-surface font-semibold text-fg shadow-card" : "font-medium text-fg-secondary",
-                )}
-              >
-                {group.name}
-              </button>
-            );
-          })}
-        </div>
+      {/* Group switch: the shared pill strip (scrolls when long). With a
+          single group there is nothing to switch — its name heads the list. */}
+      {groups.length > 1 && (
+        <Segmented
+          options={groups.map((group) => ({ value: String(group.id), label: group.name }))}
+          value={String(groupId)}
+          onChange={setGroupId}
+          ariaLabel={t("teacher.attendance.groupLabel")}
+        />
       )}
 
       <DateInput
@@ -339,27 +322,27 @@ export default function Attendance() {
         <>
           {!offlineRoster && <LessonTopicCard groupId={groupId} date={date} />}
 
-          {/* Summary: one row of counts, like a system stats strip. */}
-          <Card padding="p-0" className="grid grid-cols-4 py-3.5">
+          {/* Summary: pastel count cards (green / orange / rose + one plain). */}
+          <div className="grid grid-cols-4 gap-2">
             {[
-              ["present", counts.present, "text-success"],
-              ["late", counts.late, "text-warning"],
-              ["absent", counts.absent, "text-danger"],
-              ["unmarked", unmarked, "text-fg-muted"],
-            ].map(([key, value, tone], index) => (
-              <div key={key} className={cn("text-center", index > 0 && "border-l border-line")}>
-                <p className={cn("text-[22px] font-bold tabular-nums", tone)}>{value}</p>
-                <p className="mt-0.5 text-xs text-fg-muted">{t(`teacher.attendance.short.${key}`)}</p>
+              ["present", counts.present, "bg-tint-green-bg", "text-tint-green-fg"],
+              ["late", counts.late, "bg-tint-orange-bg", "text-tint-orange-fg"],
+              ["absent", counts.absent, "bg-tint-rose-bg", "text-tint-rose-fg"],
+              ["unmarked", unmarked, "bg-surface shadow-card", "text-fg"],
+            ].map(([key, value, bg, fg]) => (
+              <div key={key} className={cn("min-w-0 rounded-card px-2 py-3 text-center", bg)}>
+                <p className={cn("font-display text-2xl font-bold leading-none tabular-nums", fg)}>{value}</p>
+                <p className="mt-1.5 truncate text-[11px] font-medium text-fg-secondary">{t(`teacher.attendance.short.${key}`)}</p>
               </div>
             ))}
-          </Card>
+          </div>
 
           <div className="flex items-baseline justify-between px-1">
-            <p className="text-[13px] uppercase tracking-wide text-fg-muted">
+            <h2 className="min-w-0 truncate font-display text-lg font-semibold text-fg">
               {selectedGroup ? selectedGroup.name : t("teacher.attendance.studentsTitle")}
-            </p>
+            </h2>
             {unmarked > 0 && (
-              <button type="button" onClick={markAllPresent} className="min-h-[36px] text-[15px] text-accent-dark dark:text-accent">
+              <button type="button" onClick={markAllPresent} className="min-h-[36px] shrink-0 text-sm font-semibold text-accent-dark">
                 {t("teacher.attendance.allPresent")}
               </button>
             )}
@@ -374,9 +357,9 @@ export default function Attendance() {
                     key={student.student_id}
                     className={cn("flex items-center gap-3 py-2.5 pl-4 pr-3", index > 0 && "border-t border-line")}
                   >
-                    <Avatar photoUrl={student.photo_url} name={student.student_full_name} size="sm" zoomOnHover />
+                    <Avatar photoUrl={student.photo_url} name={student.student_full_name} size="md" zoomOnHover />
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-base text-fg">{student.student_full_name}</span>
+                      <span className="block truncate text-[15px] font-medium text-fg">{student.student_full_name}</span>
                       {notices[student.student_id] && (
                         <span className="mt-0.5 flex items-start gap-1 text-xs text-info">
                           <MessageSquareText className="mt-px h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -389,7 +372,7 @@ export default function Attendance() {
                       )}
                     </span>
                     {/* Bor / Kech / Yo'q — one segmented control per student */}
-                    <span className="grid shrink-0 grid-cols-3 gap-0.5 rounded-[9px] bg-surface-sunken p-0.5">
+                    <span className="grid shrink-0 grid-cols-3 gap-0.5 rounded-full bg-surface-sunken p-0.5">
                       {Object.entries(STATUS_CONFIG).map(([status, config]) => {
                         const isActive = currentStatus === status;
                         return (
@@ -400,7 +383,7 @@ export default function Attendance() {
                             aria-label={t(config.labelKey)}
                             aria-pressed={isActive}
                             className={cn(
-                              "h-8 w-11 rounded-[7px] text-xs font-semibold transition-colors",
+                              "h-8 w-11 rounded-full text-xs font-semibold transition-colors",
                               isActive ? config.activeClass : "text-fg-muted",
                             )}
                           >

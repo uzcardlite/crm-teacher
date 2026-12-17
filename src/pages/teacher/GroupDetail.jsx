@@ -19,7 +19,7 @@ import { formatDate, groupThousands } from "../../utils/format";
 import { getErrorMessage } from "../../utils/apiError";
 import { cn } from "../../utils/cn";
 
-const PAGE_CLASS = "mx-auto max-w-lg space-y-5 px-4 pb-24 pt-5";
+const PAGE_CLASS = "mx-auto max-w-lg space-y-5 px-4 pb-24 pt-3";
 
 const PAYMENT_TONE = {
   paid: "text-success",

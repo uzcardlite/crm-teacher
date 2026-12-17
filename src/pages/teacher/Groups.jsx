@@ -9,7 +9,7 @@ import Skeleton from "../../components/ui/Skeleton";
 import { toast } from "../../components/ui/Toast";
 import { getErrorMessage } from "../../utils/apiError";
 
-const PAGE_CLASS = "mx-auto max-w-lg space-y-5 px-4 pb-24 pt-5";
+const PAGE_CLASS = "mx-auto max-w-lg space-y-5 px-4 pb-24 pt-3";
 
 // The teacher's groups as one grouped list; a row opens the group page
 // (students, who has paid, the monthly register).

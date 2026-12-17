@@ -24,7 +24,7 @@ import { getErrorMessage } from "../../utils/apiError";
 import { formatDate } from "../../utils/format";
 import PageTitle from "../../components/ui/PageTitle";
 
-const PAGE_CLASS = "mx-auto max-w-lg space-y-4 px-4 pb-24 pt-5";
+const PAGE_CLASS = "mx-auto max-w-lg space-y-4 px-4 pb-24 pt-3";
 const EMPTY_FORM = { date: "", start_time: "", end_time: "" };
 
 // pending -> confirmed -> cancelled color mapping (canonical, from designer).

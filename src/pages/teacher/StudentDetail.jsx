@@ -33,7 +33,7 @@ import { getErrorMessage } from "../../utils/apiError";
 import { formatDate } from "../../utils/format";
 import { cn } from "../../utils/cn";
 
-const PAGE_CLASS = "mx-auto max-w-lg space-y-5 px-4 pb-24 pt-5";
+const PAGE_CLASS = "mx-auto max-w-lg space-y-5 px-4 pb-24 pt-3";
 
 // Mirrors app/models/student_reaction.py's REACTION_POINTS — every emoji is
 // worth 1 star.

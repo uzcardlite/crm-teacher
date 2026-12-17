@@ -13,7 +13,7 @@ import { getErrorMessage } from "../../utils/apiError";
 import { cn } from "../../utils/cn";
 import { formatDateTime, formatMoney, formatMonth, groupThousands } from "../../utils/format";
 
-const PAGE_CLASS = "mx-auto max-w-lg space-y-4 px-4 pb-24 pt-5";
+const PAGE_CLASS = "mx-auto max-w-lg space-y-4 px-4 pb-24 pt-3";
 
 function currentMonth() {
   return new Date().toISOString().slice(0, 7);
