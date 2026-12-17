@@ -16,7 +16,7 @@ export default {
           border: "#292F40",
         },
         background: "rgb(var(--page-bg) / <alpha-value>)",
-        // The single primary action colour (black in light, white in dark).
+        // The single primary action colour: brand blue (#2563EB), both themes.
         primary: {
           DEFAULT: "rgb(var(--primary) / <alpha-value>)",
           fg: "rgb(var(--on-primary) / <alpha-value>)",
@@ -37,13 +37,30 @@ export default {
           faint: "rgb(var(--fg-faint) / <alpha-value>)",
         },
         purple: { DEFAULT: "#6D28D9", light: "#A78BFA", dark: "#4C1D95" },
+        // Brand blue (yangi dizayn, 2026-12-18). Theme-aware via index.css:
+        // `dark` is the readable text shade (deep blue in light, pale in dark).
         accent: {
-          DEFAULT: "#F5A623",
-          light: "#FAC775",
-          dark: "#854F0B",
-          // Near-black brown for text/icons sitting ON the gold gradient —
-          // the readable ink on gilt. Both themes.
-          fg: "#2A1B06",
+          DEFAULT: "rgb(var(--accent) / <alpha-value>)",
+          light: "rgb(var(--accent-light) / <alpha-value>)",
+          dark: "rgb(var(--accent-dark) / <alpha-value>)",
+          fg: "rgb(var(--accent-fg) / <alpha-value>)",
+        },
+        // Fixed dark-navy plaque (#12182B) for hero cards — both themes.
+        ink: "rgb(var(--ink) / <alpha-value>)",
+        // Soft per-meaning tints for colourful stat cards (both themes).
+        tint: {
+          "green-bg": "rgb(var(--tint-green-bg) / <alpha-value>)",
+          "green-fg": "rgb(var(--tint-green-fg) / <alpha-value>)",
+          "orange-bg": "rgb(var(--tint-orange-bg) / <alpha-value>)",
+          "orange-fg": "rgb(var(--tint-orange-fg) / <alpha-value>)",
+          "rose-bg": "rgb(var(--tint-rose-bg) / <alpha-value>)",
+          "rose-fg": "rgb(var(--tint-rose-fg) / <alpha-value>)",
+          "blue-bg": "rgb(var(--tint-blue-bg) / <alpha-value>)",
+          "blue-fg": "rgb(var(--tint-blue-fg) / <alpha-value>)",
+          "purple-bg": "rgb(var(--tint-purple-bg) / <alpha-value>)",
+          "purple-fg": "rgb(var(--tint-purple-fg) / <alpha-value>)",
+          "teal-bg": "rgb(var(--tint-teal-bg) / <alpha-value>)",
+          "teal-fg": "rgb(var(--tint-teal-fg) / <alpha-value>)",
         },
         // Feruza (turquoise) — the Samarkand-tile secondary. Sits beside the
         // gold accent the way glazed tile sits against gilt on a madrasa
@@ -93,10 +110,9 @@ export default {
         },
       },
       borderRadius: {
-        // Softer, more modern radii — cards and controls read as tactile
-        // "pebbles" rather than sharp panels (iOS / Telegram feel).
-        card: "16px",
-        btn: "12px",
+        // Yangi dizayn: big soft cards, rounded buttons (as the CRM web app).
+        card: "22px",
+        btn: "14px",
       },
       backgroundImage: {
         "gradient-blue": "linear-gradient(#0A84FF, #0A84FF)",
@@ -130,13 +146,8 @@ export default {
       },
       fontFamily: {
         sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
-        // Heritage serif for display type (screen titles, big numbers, brand).
-        // Pairing a serif display with the sans UI is what carries the
-        // "milliy + zamonaviy" idea. System stack — no webfont to load, and
-        // every face here covers Latin + Cyrillic (uz/ru).
-        // One typeface everywhere; `font-display` stays as an alias so
-        // existing headings simply render in Inter.
-        display: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+        // Page titles and big figures (Outfit 600–700), as in the CRM web app.
+        display: ["Outfit", "Inter", "ui-sans-serif", "system-ui", "sans-serif"],
       },
       boxShadow: {
         // Card depth + a top light edge, both theme-aware via CSS variables
@@ -151,8 +162,9 @@ export default {
         "glow-warning": "0 8px 18px -8px rgba(245, 166, 35, 0.55)",
         "glow-danger": "0 8px 18px -8px rgba(220, 80, 80, 0.55)",
         // Floating bottom dock and its raised centre button (active = ringed).
-        dock: "0 18px 40px -18px rgba(0, 0, 0, 0.55)",
-        "dock-center-active": "0 0 0 3px rgba(242, 169, 60, 0.35), 0 10px 24px -6px rgba(242, 169, 60, 0.7)",
+        dock: "var(--shadow-dock)",
+        // Raised centre button of the dock: a soft blue glow.
+        "dock-center": "0 10px 22px -8px rgba(37, 99, 235, 0.65)",
       },
     },
   },

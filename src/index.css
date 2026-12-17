@@ -2,43 +2,82 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Neutral, system-like palette (the "serious" redesign): a cool grey
-   ground with white cards in light, true black with graphite cards in dark.
-   Colour is reserved for meaning (state, the brand accent on highlights).
+/* Milliy CRM "yangi dizayn" (2026-12-18, same palette as the CRM web app):
+   a soft cool page (#F5F6FB), white cards lifted by a soft two-layer shadow,
+   blue (#2563EB) as the one action colour, and pastel tints for coloured
+   stat cards. Dark mode uses the CRM's navy-graphite set.
    RGB triplets (Tailwind <alpha-value> compatible). */
 :root {
-  --page-bg: 242 242 247;
+  --page-bg: 245 246 251;
   --surface: 255 255 255;
   --surface-raised: 255 255 255;
-  --surface-sunken: 239 239 244;
-  --line: 229 229 234;
-  --line-strong: 209 209 214;
-  --fg: 28 28 30;
-  --fg-secondary: 99 99 102;
-  --fg-muted: 128 128 133;
-  --fg-faint: 174 174 178;
-  /* Primary action: near-black in light, white in dark. */
-  --primary: 28 28 30;
+  --surface-sunken: 242 243 246;
+  --line: 234 236 242;
+  --line-strong: 214 216 223;
+  --fg: 17 24 39;
+  --fg-secondary: 55 65 81;
+  --fg-muted: 107 114 128;
+  --fg-faint: 156 163 175;
+  /* Primary action: the brand blue in both themes. */
+  --primary: 37 99 235;
   --on-primary: 255 255 255;
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04);
-  --shadow-card-hover: 0 4px 14px -6px rgba(0, 0, 0, 0.12);
+  /* Accent = the same blue; -dark is the readable text shade. */
+  --accent: 37 99 235;
+  --accent-light: 146 177 245;
+  --accent-dark: 29 78 216;
+  --accent-fg: 255 255 255;
+  /* Fixed dark-navy plaque (hero cards, brand chip) — both themes. */
+  --ink: 18 24 43;
+  --shadow-card: 0 1px 2px 0 rgb(20 24 38 / 0.04), 0 8px 24px 0 rgb(20 24 38 / 0.05);
+  --shadow-card-hover: 0 12px 28px -6px rgb(20 24 38 / 0.12), 0 2px 6px 0 rgb(20 24 38 / 0.05);
+  --shadow-dock: 0 1px 2px 0 rgb(20 24 38 / 0.05), 0 14px 36px -8px rgb(20 24 38 / 0.16);
+  /* Colourful stat cards: soft background + a deep figure of the same hue. */
+  --tint-green-bg: 225 245 238;
+  --tint-green-fg: 15 110 86;
+  --tint-orange-bg: 254 237 220;
+  --tint-orange-fg: 180 83 9;
+  --tint-rose-bg: 252 235 235;
+  --tint-rose-fg: 163 45 45;
+  --tint-blue-bg: 223 234 253;
+  --tint-blue-fg: 29 78 216;
+  --tint-purple-bg: 237 233 254;
+  --tint-purple-fg: 109 40 217;
+  --tint-teal-bg: 214 245 240;
+  --tint-teal-fg: 15 118 110;
 }
 
 .dark {
-  --page-bg: 0 0 0;
-  --surface: 28 28 30;
-  --surface-raised: 44 44 46;
-  --surface-sunken: 22 22 24;
-  --line: 56 56 58;
-  --line-strong: 72 72 74;
-  --fg: 245 245 247;
-  --fg-secondary: 174 174 178;
-  --fg-muted: 142 142 147;
-  --fg-faint: 99 99 102;
-  --primary: 245 245 247;
-  --on-primary: 0 0 0;
-  --shadow-card: none;
-  --shadow-card-hover: none;
+  --page-bg: 14 16 26;
+  --surface: 23 26 39;
+  --surface-raised: 30 34 52;
+  --surface-sunken: 31 35 51;
+  --line: 38 43 60;
+  --line-strong: 53 59 80;
+  --fg: 237 238 242;
+  --fg-secondary: 199 201 214;
+  --fg-muted: 148 152 172;
+  --fg-faint: 100 104 122;
+  --primary: 37 99 235;
+  --on-primary: 255 255 255;
+  --accent: 59 130 246;
+  --accent-light: 96 140 230;
+  --accent-dark: 147 180 253;
+  --accent-fg: 255 255 255;
+  --shadow-card: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-card-hover: 0 4px 12px 0 rgb(0 0 0 / 0.06);
+  --shadow-dock: 0 14px 36px -10px rgb(0 0 0 / 0.6);
+  --tint-green-bg: 16 46 39;
+  --tint-green-fg: 110 220 180;
+  --tint-orange-bg: 54 36 16;
+  --tint-orange-fg: 251 176 96;
+  --tint-rose-bg: 56 24 28;
+  --tint-rose-fg: 248 150 150;
+  --tint-blue-bg: 22 34 66;
+  --tint-blue-fg: 147 180 253;
+  --tint-purple-bg: 38 28 66;
+  --tint-purple-fg: 196 170 253;
+  --tint-teal-bg: 14 44 44;
+  --tint-teal-fg: 110 220 205;
 }
 
 body {
