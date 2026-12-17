@@ -303,19 +303,19 @@ export default function StudentDetail() {
           </div>
 
           {rows.length > 0 && (
-            <div className="divide-y divide-line overflow-hidden rounded-card border border-line bg-surface-sunken/40">
+            <div className="divide-y divide-line overflow-hidden rounded-card bg-surface shadow-card">
               {rows.map((row, index) => {
                 const Icon = row.icon;
                 return (
                   <div key={index} className="flex items-center gap-3 px-3.5 py-3">
-                    <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-btn bg-surface-sunken text-fg-secondary">
+                    <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-btn bg-tint-blue-bg text-tint-blue-fg">
                       <Icon size={16} />
                     </span>
                     <span className="min-w-0 flex-1 text-sm text-fg-muted">{row.label}</span>
                     {row.tel ? (
                       <a
                         href={`tel:${row.value}`}
-                        className="u-press ml-auto shrink-0 max-w-[55%] truncate text-right text-sm font-semibold text-accent-dark dark:text-accent"
+                        className="u-press ml-auto shrink-0 max-w-[55%] truncate text-right text-sm font-semibold text-accent-dark"
                       >
                         {row.value}
                       </a>
@@ -331,16 +331,16 @@ export default function StudentDetail() {
           )}
 
           <div className="space-y-2.5">
-            <p className="px-0.5 text-xs font-bold uppercase tracking-wide text-fg-muted">
+            <p className="px-1 font-display text-lg font-semibold text-fg">
               {t("teacher.groups.actionsLabel")}
             </p>
             <div className="grid grid-cols-3 gap-2.5">
               <button
                 type="button"
                 onClick={() => setFriendOpen(true)}
-                className="flex flex-col items-center gap-2 rounded-card border border-line bg-[rgba(18,137,127,.07)] p-4 text-center shadow-card transition-shadow hover:shadow-card-hover"
+                className="flex flex-col items-center gap-2 u-press rounded-card bg-tint-teal-bg p-4 text-center"
               >
-                <span className="flex h-11 w-11 items-center justify-center rounded-btn bg-[rgba(18,137,127,.14)] text-secondary">
+                <span className="flex h-11 w-11 items-center justify-center rounded-btn bg-surface/70 text-tint-teal-fg">
                   <UserPlus size={20} />
                 </span>
                 <span className="text-xs font-semibold leading-tight text-fg">
@@ -351,9 +351,9 @@ export default function StudentDetail() {
               <button
                 type="button"
                 onClick={() => setReactionOpen(true)}
-                className="flex flex-col items-center gap-2 rounded-card border border-line bg-[rgba(245,166,35,.08)] p-4 text-center shadow-card transition-shadow hover:shadow-card-hover"
+                className="flex flex-col items-center gap-2 u-press rounded-card bg-tint-orange-bg p-4 text-center"
               >
-                <span className="flex h-11 w-11 items-center justify-center rounded-btn bg-surface-sunken text-fg-secondary">
+                <span className="flex h-11 w-11 items-center justify-center rounded-btn bg-surface/70 text-tint-orange-fg">
                   <Sparkles size={20} />
                 </span>
                 <span className="text-xs font-semibold leading-tight text-fg">
@@ -364,9 +364,9 @@ export default function StudentDetail() {
               <button
                 type="button"
                 onClick={() => setBehaviourOpen(true)}
-                className="flex flex-col items-center gap-2 rounded-card border border-line bg-[rgba(184,91,48,.07)] p-4 text-center shadow-card transition-shadow hover:shadow-card-hover"
+                className="flex flex-col items-center gap-2 u-press rounded-card bg-tint-rose-bg p-4 text-center"
               >
-                <span className="flex h-11 w-11 items-center justify-center rounded-btn bg-[rgba(184,91,48,.14)] text-clay">
+                <span className="flex h-11 w-11 items-center justify-center rounded-btn bg-surface/70 text-tint-rose-fg">
                   <Heart size={20} />
                 </span>
                 <span className="text-xs font-semibold leading-tight text-fg">

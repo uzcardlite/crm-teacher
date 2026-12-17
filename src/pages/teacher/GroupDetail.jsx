@@ -22,9 +22,9 @@ import { cn } from "../../utils/cn";
 const PAGE_CLASS = "mx-auto max-w-lg space-y-5 px-4 pb-24 pt-3";
 
 const PAYMENT_TONE = {
-  paid: "text-success",
-  partial: "text-warning",
-  unpaid: "text-danger",
+  paid: "text-tint-green-fg",
+  partial: "text-tint-orange-fg",
+  unpaid: "text-tint-rose-fg",
 };
 
 function shortDate(iso) {
@@ -62,41 +62,41 @@ function StudentsTab({ groupId, month }) {
 
   return (
     <div className="space-y-4">
-      {/* group totals */}
-      <section className="rounded-card bg-surface p-4 shadow-card">
-        <p className="text-[13px] font-medium text-fg-muted">{t("teacher.groupFinance.collected")}</p>
-        <p className="mt-1 text-[28px] font-bold tracking-tight tabular-nums text-fg">
-          {groupThousands(collected)} <span className="text-lg font-semibold text-fg-muted">{currency}</span>
+      {/* group totals: a pastel green card, counts as small tinted tiles */}
+      <section className="rounded-card bg-tint-green-bg p-4">
+        <p className="text-[13px] font-medium text-fg-secondary">{t("teacher.groupFinance.collected")}</p>
+        <p className="mt-1 font-display text-[30px] font-bold leading-tight tabular-nums text-tint-green-fg">
+          {groupThousands(collected)} <span className="text-lg font-semibold opacity-60">{currency}</span>
         </p>
         <p className="text-[13px] text-fg-secondary">
           {t("teacher.groupFinance.ofExpected", { amount: `${groupThousands(expected)} ${currency}`, pct })}
         </p>
-        <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-surface-sunken">
-          <div className="h-full rounded-full bg-success" style={{ width: `${pct}%` }} />
-        </div>
-        <div className="mt-3 grid grid-cols-3 border-t border-line pt-3">
-          {[
-            ["paid", data.paid_count, PAYMENT_TONE.paid],
-            ["partial", data.partial_count, PAYMENT_TONE.partial],
-            ["unpaid", data.unpaid_count, PAYMENT_TONE.unpaid],
-          ].map(([key, value, tone], index) => (
-            <div key={key} className={cn("text-center", index > 0 && "border-l border-line")}>
-              <p className={cn("text-lg font-bold tabular-nums", tone)}>{value}</p>
-              <p className="text-xs text-fg-muted">{t(`teacher.groupPayments.${key}`)}</p>
-            </div>
-          ))}
+        <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-surface/70">
+          <div className="h-full rounded-full bg-tint-green-fg" style={{ width: `${pct}%` }} />
         </div>
       </section>
+      <div className="grid grid-cols-3 gap-2">
+        {[
+          ["paid", data.paid_count, "bg-surface shadow-card", PAYMENT_TONE.paid],
+          ["partial", data.partial_count, "bg-tint-orange-bg", "text-tint-orange-fg"],
+          ["unpaid", data.unpaid_count, "bg-tint-rose-bg", "text-tint-rose-fg"],
+        ].map(([key, value, bg, tone]) => (
+          <div key={key} className={cn("min-w-0 rounded-card px-2 py-3 text-center", bg)}>
+            <p className={cn("font-display text-2xl font-bold leading-none tabular-nums", tone)}>{value}</p>
+            <p className="mt-1.5 truncate text-xs font-medium text-fg-secondary">{t(`teacher.groupPayments.${key}`)}</p>
+          </div>
+        ))}
+      </div>
 
       {/* the teacher's own estimate */}
-      {data.share_estimate !== null && data.share_estimate !== undefined ? (
+      {data.share_estimate !== null && data.share_estimate !== undefined && (
         <section className="flex items-center gap-3 rounded-card bg-surface p-4 shadow-card">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-success text-white">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-btn bg-tint-blue-bg text-tint-blue-fg">
             <Wallet size={20} />
           </span>
           <div className="min-w-0 flex-1">
             <p className="text-[13px] font-medium text-fg-muted">{t("teacher.groupFinance.share")}</p>
-            <p className="text-xl font-bold tabular-nums text-fg">
+            <p className="font-display text-xl font-bold tabular-nums text-fg">
               ≈ {groupThousands(data.share_estimate)} {currency}
             </p>
             <p className="text-xs text-fg-secondary">
@@ -106,8 +106,6 @@ function StudentsTab({ groupId, month }) {
             </p>
           </div>
         </section>
-      ) : (
-        <p className="px-1 text-xs text-fg-muted">{t("teacher.groupFinance.shareOther")}</p>
       )}
 
       <Segmented
@@ -128,7 +126,7 @@ function StudentsTab({ groupId, month }) {
             <ListRow
               key={row.student_id}
               to={`/teacher/students/${row.student_id}?group=${groupId}`}
-              leading={<Avatar photoUrl={row.photo_url} name={row.full_name} size="sm" />}
+              leading={<Avatar photoUrl={row.photo_url} name={row.full_name} size="md" />}
               title={row.full_name}
               subtitle={
                 Number(row.paid) > 0
@@ -137,7 +135,7 @@ function StudentsTab({ groupId, month }) {
               }
               trailing={
                 <span className="flex flex-col items-end leading-tight">
-                  <span className={cn("text-[15px] font-semibold tabular-nums", PAYMENT_TONE[row.status])}>
+                  <span className={cn("font-display text-base font-semibold tabular-nums", PAYMENT_TONE[row.status])}>
                     {groupThousands(row.paid)}
                   </span>
                   <span className="text-xs tabular-nums text-fg-muted">
@@ -151,7 +149,6 @@ function StudentsTab({ groupId, month }) {
           ))}
         </GroupedList>
       )}
-      <p className="px-1 text-xs text-fg-muted">{t("teacher.groupFinance.hint")}</p>
     </div>
   );
 }

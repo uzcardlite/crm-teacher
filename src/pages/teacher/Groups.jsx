@@ -46,7 +46,7 @@ export default function Groups() {
               key={group.id}
               to={`/teacher/groups/${group.id}`}
               leading={
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-surface-sunken text-[13px] font-semibold text-fg-secondary">
+                <span className="flex h-11 w-11 items-center justify-center rounded-btn bg-tint-blue-bg font-display text-sm font-semibold text-tint-blue-fg">
                   {group.name.slice(0, 2).toUpperCase()}
                 </span>
               }
