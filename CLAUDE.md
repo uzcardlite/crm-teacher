@@ -4,17 +4,16 @@
 - Marshrutlar FAQAT `/login` + `/teacher/*` (App.jsx shunga qayta yozilgan). Admin/superadmin sahifalari, komponentlari va api modullari bu repodan olib tashlangan — ularni qayta qo'shma.
 - Backend allaqachon tayyor va Railway'da ishlab turibdi: https://api.ncrm.uz
 - Mobil ilova (Capacitor) `server.url` orqali `https://ustoz.ncrm.uz`ni yuklaydi — UI o'zgarishlari serverga deploy qilinganda ilovaga yetib boradi.
-- DIZAYN TIZIMI (juda muhim, hamma joyda izchil qo'llanilsin):
-  - Sidebar: to'q tungi-ko'k fon (#12182B), oq-kulrang matn (#C7C9D6), faol bo'lim amber fon (#F5A623) bilan ajratiladi, matni to'q amber (#412402)
-  - Asosiy kontent foni: `bg-background` (light #F8F9FB, dark #0E101A)
-  - Accent rang: amber/oltin (#F5A623, och versiyasi #FAC775, to'q versiyasi #854F0B)
-  - Muvaffaqiyat rangi: yashil (#0F6E56 matn / #E1F5EE fon), xato/qarz rangi: qizil (#A32D2D matn / #FCEBEB fon)
-  - Kartochkalar: `bg-surface` fon, yumshoq soya (shadow-sm), border-radius 12px, padding 16-20px
-  - Tugmalar: asosiy (amber fon, to'q matn), ikkinchi darajali (`bg-surface`, border, `text-fg-secondary`), border-radius 8px
-  - Shrift: Inter (Google Fonts orqali)
-  - Ikonkalar: lucide-react
-  - Barcha ranglar/o'lchamlar Tailwind config'da custom token sifatida belgilansin (masalan colors.sidebar, colors.accent), hech qachon to'g'ridan-to'g'ri hex kod yozilmasin komponentlarda
-  - Karta hover soyasi: `hover:shadow-card-hover` (`hover:shadow-md` ishlatilmaydi). Sidebar hover/border: `bg-sidebar-hover` / `border-sidebar-border`
+- DIZAYN TIZIMI — «yangi dizayn» (2026-12-18, CRM veb bilan bir xil; manba: `~/Desktop/N/YANGI-DIZAYN-REJA.md`):
+  - Sahifa foni `bg-background` (light #F5F6FB, dark #0E101A); kartalar `bg-surface`, chegarasiz, `shadow-card` (ikki qatlamli yumshoq soya), `rounded-card` = 22px
+  - Asosiy rang ko'k #2563EB: `bg-primary`/`text-primary-fg` (tugmalar), `accent` ham shu ko'k (`text-accent-dark` — o'qiladigan matn tusi, tungi rejimda och)
+  - To'q plashka `bg-ink` (#12182B, ikkala rejimda) — bosh/jadvaldagi «keyingi dars» kartasi, menyu profili, faol pill tab (`dark:bg-primary`)
+  - Rangli KPI kartalar: `bg-tint-{green,orange,rose,blue,purple,teal}-bg` + raqam `text-tint-*-fg` (ikkala rejimga moslashadi)
+  - Sarlavha va katta raqamlar `font-display` (Outfit 600–700), matn Inter; tugmalar `rounded-btn` = 14px
+  - Yuqori panel: oq dumaloq tugmalar (h-11, `shadow-card`); pastki panel: oq suzuvchi `rounded-card` + `shadow-dock`, markazda ko'k Davomat tugmasi
+  - YOZUV KAM: sarlavha 1–2 so'z, izoh jumlalari va ikkinchi qator tushuntirishlar qo'shilmaydi; salomlashuv yo'q
+  - Ikonkalar: lucide-react; komponentlarda hex yozilmaydi — faqat token
+  - Karta hover soyasi: `hover:shadow-card-hover` (`hover:shadow-md` ishlatilmaydi)
 
 ## Neytral ranglar va tungi rejim (juda muhim)
 
@@ -30,13 +29,14 @@ komponentlarda `dark:` variantini yozish shart emas:
 - Matn: `text-fg` (asosiy), `text-fg-secondary`, `text-fg-muted`,
   `text-fg-faint` (faqat dekorativ/placeholder — kontrasti past)
 
-`accent`, `success`, `danger`, `info`, `sidebar-*`, `scheduleBlock-*`
-token'lari ikkala rejimda bir xil qoladi — ularga tegilmaydi. Sidebar ham
-ikkala rejimda to'q ko'k.
+`success`, `danger`, `info`, `ink`, `sidebar-*`, `scheduleBlock-*`
+token'lari ikkala rejimda bir xil qoladi. `accent`, `primary` va `tint-*`
+esa CSS o'zgaruvchilari orqali tungi rejimga moslashadi — holat matni uchun
+`text-success` o'rniga `text-tint-green-fg` (va hokazo) afzal.
 
 ## Rangli StatCard variantlari
 
-`StatCard` `variant` propini oladi: `plain` (default, oq karta) va gradient
+`StatCard` `variant` propini oladi: `plain` (default, oq karta) va pastel (tint)
 variantlar. Rang **semantik**, bezak uchun emas:
 
 - `green` — pul kiradi (tushum, sof foyda, to'lov)
