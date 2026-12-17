@@ -60,11 +60,11 @@ function Section({ icon: Icon, title, description, children }) {
   return (
     <Card padding="p-4">
       <div className="mb-3 flex items-start gap-2.5">
-        <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-btn bg-surface-sunken text-fg-secondary">
+        <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-btn bg-tint-blue-bg text-tint-blue-fg">
           <Icon size={16} />
         </span>
         <div className="min-w-0">
-          <h2 className="font-display text-base font-semibold text-fg">{title}</h2>
+          <h2 className="font-display text-lg font-semibold text-fg">{title}</h2>
           {description && <p className="text-xs text-fg-muted">{description}</p>}
         </div>
       </div>

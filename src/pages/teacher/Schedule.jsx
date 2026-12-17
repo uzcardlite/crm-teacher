@@ -71,11 +71,11 @@ function liveState(lesson, todayIso, current) {
 }
 
 const STATE_STYLE = {
-  done: { dot: "bg-success", chip: "bg-success-bg text-success" },
-  late: { dot: "bg-warning", chip: "bg-warning-bg text-warning" },
-  missed: { dot: "bg-danger", chip: "bg-danger-bg text-danger" },
-  pending: { dot: "bg-warning", chip: "bg-warning-bg text-warning" },
-  live: { dot: "bg-accent", chip: "bg-accent/15 text-accent-dark dark:text-accent" },
+  done: { dot: "bg-success", chip: "bg-tint-green-bg text-tint-green-fg" },
+  late: { dot: "bg-warning", chip: "bg-tint-orange-bg text-tint-orange-fg" },
+  missed: { dot: "bg-danger", chip: "bg-tint-rose-bg text-tint-rose-fg" },
+  pending: { dot: "bg-warning", chip: "bg-tint-orange-bg text-tint-orange-fg" },
+  live: { dot: "bg-accent", chip: "bg-tint-blue-bg text-tint-blue-fg" },
   upcoming: { dot: "bg-line-strong", chip: "bg-surface-sunken text-fg-secondary" },
 };
 
@@ -144,17 +144,18 @@ function NowCard({ lesson, current, onMark }) {
   const left = live ? start + lesson.duration_minutes - current : start - current;
 
   return (
-    <Card padding="p-0" className="overflow-hidden">
+    // Same dark navy plaque as the home screen's "now / next" card.
+    <section className="overflow-hidden rounded-card bg-ink text-white shadow-card">
       <div className="flex items-center gap-3 p-4">
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-btn bg-surface-sunken text-fg-secondary">
-          {live ? <span className="h-3 w-3 rounded-full bg-accent ring-4 ring-accent/30" /> : <Clock size={20} />}
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-btn bg-white/10 text-white">
+          {live ? <span className="h-3 w-3 rounded-full bg-success-bg ring-4 ring-white/15" /> : <Clock size={20} />}
         </span>
         <div className="min-w-0 flex-1">
-          <p className={cn("text-[13px] font-semibold", live ? "text-accent-dark dark:text-accent" : "text-fg-secondary")}>
+          <p className="text-[13px] font-semibold text-white/70">
             {live ? t("teacher.schedule.now") : t("teacher.schedule.nextIn", { time: formatDuration(left, t) })}
           </p>
-          <p className="truncate text-lg font-bold tracking-tight text-fg">{lesson.group_name}</p>
-          <p className="text-[13px] text-fg-secondary">
+          <p className="truncate font-display text-lg font-semibold">{lesson.group_name}</p>
+          <p className="text-[13px] tabular-nums text-white/60">
             {lesson.time}–{lesson.end_time}
             {lesson.room_name ? ` · ${lesson.room_name}` : ""}
             {live ? ` · ${t("teacher.schedule.minutesLeft", { count: left })}` : ""}
@@ -172,11 +173,11 @@ function NowCard({ lesson, current, onMark }) {
         )}
       </div>
       {live && (
-        <div className="h-1 bg-surface-sunken">
-          <div className="h-full bg-accent" style={{ width: `${progress}%` }} />
+        <div className="h-1 bg-white/10">
+          <div className="h-full bg-primary" style={{ width: `${progress}%` }} />
         </div>
       )}
-    </Card>
+    </section>
   );
 }
 
