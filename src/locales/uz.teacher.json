@@ -90,6 +90,11 @@
         "listBody": "Bugungi darslar vaqt bo'yicha. O'ng tomonda holati: belgilangan, hozir yoki keyin.",
         "owedTitle": "E'tibor bering",
         "owedBody": "Belgilanmagan darslar, o'quvchilarning tug'ilgan kunlari va tez-tez kerak bo'ladigan bo'limlar shu ro'yxatda."
+      },
+      "kpi": {
+        "lessons": "Darslar",
+        "marked": "Belgilandi",
+        "owed": "Qoldi"
       }
     },
     "groups": {
