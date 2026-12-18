@@ -129,7 +129,7 @@ export default function ChatThread() {
   }
 
   return (
-    <div className="mx-auto flex h-[100dvh] max-w-lg flex-col">
+    <div className="mx-auto flex h-[calc(100dvh-var(--app-header-h,4.5rem))] max-w-lg flex-col">
       <div className="sticky top-0 z-10 flex items-center gap-2 border-b border-line bg-surface px-4 py-3">
         <button
           type="button"
@@ -168,7 +168,7 @@ export default function ChatThread() {
                     className={cn(
                       "rounded-card px-3 py-2 text-sm",
                       isTeacher
-                        ? "bg-accent-light text-accent-dark"
+                        ? "bg-primary text-primary-fg"
                         : "bg-surface text-fg shadow-card",
                     )}
                   >
@@ -191,8 +191,9 @@ export default function ChatThread() {
         )}
       </div>
 
-      <div className="border-t border-line bg-surface px-4 py-3">
+      <div className="border-t border-line bg-surface px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3">
         <div className="flex items-end gap-2">
+          <div className="min-w-0 flex-1">
           <Textarea
             ref={textareaRef}
             rows={1}
@@ -200,8 +201,9 @@ export default function ChatThread() {
             onChange={handleDraftChange}
             maxLength={MAX_BODY}
             placeholder={t("teacher.chat.inputPlaceholder")}
-            className="max-h-32 flex-1 resize-none"
+            className="max-h-32 w-full resize-none rounded-[20px]"
           />
+          </div>
           <IconButton
             icon={Send}
             aria-label={t("teacher.chat.send")}

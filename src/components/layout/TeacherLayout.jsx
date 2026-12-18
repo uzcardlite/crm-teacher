@@ -65,6 +65,10 @@ export default function TeacherLayout() {
   const [owedCount, setOwedCount] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
   const tabBarRef = useRef(null);
+  const headerRef = useRef(null);
+  // A chat thread is a full-screen conversation: its composer takes the
+  // bottom edge, so the dock steps aside there.
+  const inThread = /^\/teacher\/chat\/[^/]+/.test(location.pathname);
 
   // Publish the tab bar's real height (labels can wrap, and iPhones add a
   // home-indicator inset) so pages can park a fixed bar right above it.
@@ -80,6 +84,22 @@ export default function TeacherLayout() {
     return () => {
       observer.disconnect();
       root.style.removeProperty("--tab-bar-h");
+    };
+  }, []);
+  // Same for the header, so a full-height page (the chat thread) can take
+  // exactly the space below it.
+  useEffect(() => {
+    const node = headerRef.current;
+    if (!node) return undefined;
+    const root = document.documentElement;
+    const publish = () => root.style.setProperty("--app-header-h", `${node.offsetHeight}px`);
+    publish();
+    if (typeof ResizeObserver === "undefined") return undefined;
+    const observer = new ResizeObserver(publish);
+    observer.observe(node);
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty("--app-header-h");
     };
   }, []);
   const [theme, setTheme] = useState(getStoredTheme);
@@ -224,7 +244,7 @@ export default function TeacherLayout() {
       {/* The bar spans the screen (blurred backdrop), its buttons sit in the
           same phone-width column as the page, so on a wide screen they stay
           above the content instead of drifting to the window edges. */}
-      <header className="sticky top-0 z-30 bg-background/90 pb-2.5 pt-[max(0.75rem,env(safe-area-inset-top))] backdrop-blur-xl">
+      <header ref={headerRef} className="sticky top-0 z-30 bg-background/90 pb-2.5 pt-[max(0.75rem,env(safe-area-inset-top))] backdrop-blur-xl">
         <div className="mx-auto flex max-w-lg items-center justify-between gap-2 px-4">
         <div className="flex min-w-0 items-center gap-2.5">
           <button
@@ -416,7 +436,7 @@ export default function TeacherLayout() {
       )}
 
       {/* Room for the floating dock and its raised centre button. */}
-      <main className="pb-8">
+      <main className={inThread ? undefined : "pb-8"}>
         {/* Re-keyed on the path so each section fades + lifts in (see index.css). */}
         <div key={location.pathname} className="page-enter">
           <Outlet />
@@ -427,7 +447,10 @@ export default function TeacherLayout() {
           ("Davomat") as a raised primary button carrying the owed count. */}
       <div
         ref={tabBarRef}
-        className="pointer-events-none fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
+        className={cn(
+          "pointer-events-none fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]",
+          inThread && "hidden",
+        )}
       >
         <nav
           aria-label={t("teacher.nav.more")}
