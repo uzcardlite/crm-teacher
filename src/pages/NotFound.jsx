@@ -9,13 +9,10 @@ export default function NotFound() {
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-background px-4 text-center">
-      <span className="flex h-16 w-16 items-center justify-center rounded-btn bg-sidebar text-accent">
-        <FileQuestion size={32} />
+      <span className="flex h-16 w-16 items-center justify-center rounded-card bg-tint-blue-bg text-tint-blue-fg">
+        <FileQuestion size={30} />
       </span>
-      <div>
-        <h1 className="text-xl font-semibold text-fg">{t("pages.notFound.title")}</h1>
-        <p className="mt-1 text-sm text-fg-muted">{t("pages.notFound.description")}</p>
-      </div>
+      <h1 className="font-display text-2xl font-bold text-fg">{t("pages.notFound.title")}</h1>
       <Button onClick={() => navigate("/")}>{t("pages.notFound.backHome")}</Button>
     </div>
   );

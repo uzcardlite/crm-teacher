@@ -221,7 +221,11 @@ export default function TeacherLayout() {
     // through the gaps between cards (see index.css). Surfaces paint their own
     // backgrounds on top.
     <div className="min-h-dvh">
-      <header className="sticky top-0 z-30 flex items-center justify-between gap-2 bg-background/90 px-4 pb-2.5 pt-[max(0.75rem,env(safe-area-inset-top))] backdrop-blur-xl">
+      {/* The bar spans the screen (blurred backdrop), its buttons sit in the
+          same phone-width column as the page, so on a wide screen they stay
+          above the content instead of drifting to the window edges. */}
+      <header className="sticky top-0 z-30 bg-background/90 pb-2.5 pt-[max(0.75rem,env(safe-area-inset-top))] backdrop-blur-xl">
+        <div className="mx-auto flex max-w-lg items-center justify-between gap-2 px-4">
         <div className="flex min-w-0 items-center gap-2.5">
           <button
             type="button"
@@ -268,6 +272,7 @@ export default function TeacherLayout() {
           >
             <Avatar photoUrl={user?.photo_url} name={user?.full_name} size="header" />
           </button>
+        </div>
         </div>
       </header>
 
