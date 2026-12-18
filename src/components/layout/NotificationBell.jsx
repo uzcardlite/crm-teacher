@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { getTeacherAnnouncementFeed } from "../../api/teacher";
 import { cn } from "../../utils/cn";
+import { formatDate } from "../../utils/format";
 
 const SEEN_KEY = "crm_teacher_announcements_seen_at";
 
@@ -21,7 +22,7 @@ function formatWhen(iso, t) {
   if (hours < 24) return t("teacher.notifications.hoursAgo", { count: hours });
   const days = Math.floor(hours / 24);
   if (days < 7) return t("teacher.notifications.daysAgo", { count: days });
-  return new Date(iso).toLocaleDateString();
+  return formatDate(iso);
 }
 
 // Live announcement inbox for teachers (super-admin broadcasts to the teachers

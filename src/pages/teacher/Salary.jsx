@@ -11,12 +11,12 @@ import Table from "../../components/ui/Table";
 import { toast } from "../../components/ui/Toast";
 import { getErrorMessage } from "../../utils/apiError";
 import { cn } from "../../utils/cn";
-import { formatDateTime, formatMoney, formatMonth, groupThousands } from "../../utils/format";
+import { formatDateTime, formatMoney, formatMonth, groupThousands, localIsoMonth } from "../../utils/format";
 
 const PAGE_CLASS = "mx-auto max-w-lg space-y-4 px-4 pb-24 pt-3";
 
 function currentMonth() {
-  return new Date().toISOString().slice(0, 7);
+  return localIsoMonth();
 }
 
 // One-line explanation of how the month's total was produced, per salary type.

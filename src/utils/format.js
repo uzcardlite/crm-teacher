@@ -81,6 +81,31 @@ export function formatDateTime(value) {
   return `${formatDate(value)}, ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
 }
 
+// The device's own calendar day as "YYYY-MM-DD". toISOString() is UTC, so in
+// Tashkent (UTC+5) it still returns yesterday until 05:00 — never use it for
+// "today".
+export function localIsoDate(value = new Date()) {
+  const d = value instanceof Date ? value : new Date(value);
+  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+}
+
+// The device's own calendar month as "YYYY-MM" (same UTC caveat as above).
+export function localIsoMonth(value = new Date()) {
+  return localIsoDate(value).slice(0, 7);
+}
+
+// Week span for a header: "14 – 20 Dekabr", or "29 Dek – 4 Yan" across months.
+// Hand-built from the month table — Intl prints "M12" for uz in Chrome.
+export function formatDayRange(from, to) {
+  const a = from instanceof Date ? from : new Date(from);
+  const b = to instanceof Date ? to : new Date(to);
+  if (Number.isNaN(a.getTime()) || Number.isNaN(b.getTime())) return EMPTY_VALUE;
+  const months = getMonthNames();
+  if (a.getMonth() === b.getMonth()) return `${a.getDate()} – ${b.getDate()} ${months[b.getMonth()]}`;
+  const short = (d) => `${d.getDate()} ${months[d.getMonth()].slice(0, 3)}`;
+  return `${short(a)} – ${short(b)}`;
+}
+
 // "2026-07-14T09:00:00" -> "09:00". Wall-clock time only, hand-formatted for
 // the same locale-reliability reason as the other formatters.
 export function formatTime(value) {

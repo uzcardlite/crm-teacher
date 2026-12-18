@@ -30,7 +30,7 @@ import Textarea from "../../components/ui/Textarea";
 import StudentNotesCard from "../../components/teacher/StudentNotesCard";
 import { toast } from "../../components/ui/Toast";
 import { getErrorMessage } from "../../utils/apiError";
-import { formatDate } from "../../utils/format";
+import { formatDate, localIsoDate } from "../../utils/format";
 import { cn } from "../../utils/cn";
 
 const PAGE_CLASS = "mx-auto max-w-lg space-y-5 px-4 pb-24 pt-3";
@@ -70,7 +70,7 @@ const SEVERITY_GROUPS = [
 ];
 
 function todayISO() {
-  return new Date().toISOString().slice(0, 10);
+  return localIsoDate();
 }
 
 // One student, reached by tapping their row in the O'quvchilar accordion:

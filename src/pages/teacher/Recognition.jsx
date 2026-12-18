@@ -34,7 +34,7 @@ import Skeleton from "../../components/ui/Skeleton";
 import Textarea from "../../components/ui/Textarea";
 import { toast } from "../../components/ui/Toast";
 import { getErrorMessage } from "../../utils/apiError";
-import { behaviourTone, formatDate } from "../../utils/format";
+import { behaviourTone, formatDate, localIsoDate } from "../../utils/format";
 import { cn } from "../../utils/cn";
 import PageTitle from "../../components/ui/PageTitle";
 
@@ -78,7 +78,7 @@ const SEVERITY_GROUPS = [
 ];
 
 function todayISO() {
-  return new Date().toISOString().slice(0, 10);
+  return localIsoDate();
 }
 
 // Signed display: "+3" / "−2" (U+2212 minus for negatives, never a hyphen) —

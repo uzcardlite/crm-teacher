@@ -6,11 +6,14 @@ import i18n from "../../i18n";
 import {
   EMPTY_VALUE,
   formatDate,
+  formatDayRange,
   formatDateTime,
   formatMoney,
   formatMonth,
   getMonthNames,
   initials,
+  localIsoDate,
+  localIsoMonth,
 } from "../../utils/format";
 
 afterEach(async () => {
@@ -131,5 +134,32 @@ describe("initials", () => {
 
   it("collapses extra whitespace between words", () => {
     expect(initials("  Ali   Valiyev  ")).toBe("AV");
+  });
+});
+
+describe("localIsoDate / localIsoMonth", () => {
+  it("uses the device's calendar day, not UTC (00:30 in Tashkent is still today)", () => {
+    // Local midnight-ish time: toISOString() would roll back a day east of UTC.
+    const lateNight = new Date(2026, 11, 18, 0, 30);
+    expect(localIsoDate(lateNight)).toBe("2026-12-18");
+    expect(localIsoMonth(lateNight)).toBe("2026-12");
+  });
+
+  it("pads month and day", () => {
+    expect(localIsoDate(new Date(2027, 0, 5, 12))).toBe("2027-01-05");
+  });
+});
+
+describe("formatDayRange", () => {
+
+
+  it("names the month once when the week stays inside it", async () => {
+    await i18n.changeLanguage("uz");
+    expect(formatDayRange(new Date(2026, 11, 14), new Date(2026, 11, 20))).toBe("14 – 20 Dekabr");
+  });
+
+  it("shortens both months when the week crosses into the next", async () => {
+    await i18n.changeLanguage("uz");
+    expect(formatDayRange(new Date(2026, 11, 28), new Date(2027, 0, 3))).toBe("28 Dek – 3 Yan");
   });
 });

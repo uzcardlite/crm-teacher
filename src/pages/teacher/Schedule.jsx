@@ -23,6 +23,7 @@ import Skeleton from "../../components/ui/Skeleton";
 import { toast } from "../../components/ui/Toast";
 import { getErrorMessage } from "../../utils/apiError";
 import { cn } from "../../utils/cn";
+import { formatDayRange, formatLongDate } from "../../utils/format";
 
 const PAGE_CLASS = "mx-auto max-w-lg space-y-4 px-4 pb-24 pt-3";
 const WEEKDAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
@@ -89,7 +90,7 @@ function formatDuration(minutes, t) {
 
 // --- pieces -------------------------------------------------------------------
 
-function WeekStrip({ days, selected, todayIso, counts, alerts, onPick, lang }) {
+function WeekStrip({ days, selected, todayIso, counts, alerts, onPick }) {
   const { t } = useTranslation();
   return (
     <div className="grid grid-cols-7 gap-1.5">
@@ -103,7 +104,7 @@ function WeekStrip({ days, selected, todayIso, counts, alerts, onPick, lang }) {
             type="button"
             onClick={() => onPick(day)}
             aria-pressed={isSelected}
-            aria-label={parseIso(day).toLocaleDateString(lang, { weekday: "long", day: "numeric", month: "long" })}
+            aria-label={formatLongDate(parseIso(day))}
             className={cn(
               "u-press flex min-h-[64px] flex-col items-center justify-center gap-0.5 rounded-card border transition-colors",
               isSelected
@@ -305,9 +306,8 @@ function BreakRow({ minutes }) {
 // --- page -----------------------------------------------------------------------
 
 export default function Schedule() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const navigate = useNavigate();
-  const lang = i18n.language === "ru" ? "ru-RU" : "uz-UZ";
   const todayIso = iso(new Date());
 
   const [anchor, setAnchor] = useState(todayIso); // any day of the shown week
@@ -406,8 +406,8 @@ export default function Schedule() {
     navigate("/teacher/groups");
   }
 
-  const weekLabel = `${parseIso(days[0]).toLocaleDateString(lang, { day: "numeric", month: "short" })} – ${parseIso(days[6]).toLocaleDateString(lang, { day: "numeric", month: "short" })}`;
-  const selectedLabel = parseIso(selected).toLocaleDateString(lang, { weekday: "long", day: "numeric", month: "long" });
+  const weekLabel = formatDayRange(parseIso(days[0]), parseIso(days[6]));
+  const selectedLabel = formatLongDate(parseIso(selected));
 
   // Lesson rows with a "break" row wherever there is a real gap.
   const rows = [];
@@ -469,7 +469,7 @@ export default function Schedule() {
 
       <LessonRequestsCard requests={requests} onChanged={upsertRequest} />
 
-      <WeekStrip days={days} selected={selected} todayIso={todayIso} counts={counts} alerts={alerts} onPick={pickDay} lang={lang} />
+      <WeekStrip days={days} selected={selected} todayIso={todayIso} counts={counts} alerts={alerts} onPick={pickDay} />
 
       {/* selected day */}
       <div className="flex items-end justify-between gap-2">

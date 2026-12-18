@@ -24,13 +24,14 @@ import {
   scoreOptions,
   usesButtons,
 } from "../../utils/grading";
+import { localIsoDate } from "../../utils/format";
 
 // Room for the fixed save bar plus the tab bar (its height comes from TeacherLayout).
 const PAGE_CLASS =
   "mx-auto max-w-lg space-y-4 px-4 pb-[calc(var(--tab-bar-h,4rem)+5rem)] pt-4";
 
 function todayISO() {
-  return new Date().toISOString().slice(0, 10);
+  return localIsoDate();
 }
 
 export default function DailyGrades() {
