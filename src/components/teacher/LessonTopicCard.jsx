@@ -64,7 +64,7 @@ export default function LessonTopicCard({ groupId, date }) {
           type="button"
           disabled={saving}
           onClick={() => save(suggestion.topic, suggestion.plan_id)}
-          className="flex items-center gap-3 rounded-btn border border-line-strong px-3 py-2.5 text-left transition-colors hover:bg-surface-sunken"
+          className="flex items-center gap-3 rounded-btn bg-surface-sunken px-3 py-2.5 text-left transition-colors hover:bg-line"
         >
           <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-surface-sunken text-xs font-semibold tabular-nums text-fg-secondary">
             {suggestion.lesson_number}

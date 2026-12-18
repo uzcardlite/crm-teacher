@@ -418,7 +418,7 @@ export default function Chat() {
                   {bulkSelected.size}/{bulkStudents.length}
                 </span>
               </button>
-              <div className="max-h-52 space-y-0.5 overflow-y-auto rounded-card border border-line p-1.5">
+              <div className="max-h-52 space-y-0.5 overflow-y-auto rounded-card bg-surface-sunken p-1.5">
                 {bulkStudents.map((student) => {
                   const checked = bulkSelected.has(student.student_id);
                   return (

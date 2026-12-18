@@ -114,7 +114,7 @@ function ChoiceRow({ options, value, onChange, columns = 3 }) {
               "flex h-11 items-center justify-center gap-1.5 rounded-btn border px-2 text-sm font-medium transition-colors",
               isActive
                 ? "border-primary bg-primary text-primary-fg"
-                : "border-line-strong text-fg-secondary hover:bg-surface-sunken",
+                : "border-transparent bg-surface-sunken text-fg-secondary hover:bg-line",
             )}
           >
             {isActive && <Check size={14} className="shrink-0" />}
@@ -366,7 +366,6 @@ export default function Settings() {
                 setPhotoPreview(URL.createObjectURL(file));
               }}
             />
-            <p className="text-xs text-fg-muted">{t("teacher.settings.photoHint")}</p>
           </div>
 
           <Input
@@ -657,7 +656,7 @@ export default function Settings() {
           href={SUPPORT_BOT_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-3 rounded-btn border border-line-strong px-3 py-2.5 text-sm font-medium text-fg-secondary transition-colors hover:bg-surface-sunken"
+          className="flex items-center gap-3 rounded-btn bg-surface-sunken px-3 py-2.5 text-sm font-medium text-fg-secondary transition-colors hover:bg-line"
         >
           <Headset size={16} className="shrink-0 text-fg-faint" />
           {t("teacher.settings.contactAdmin")}

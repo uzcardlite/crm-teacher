@@ -437,7 +437,7 @@ export default function StudentDetail() {
                   "flex items-center gap-1 rounded-btn border px-3 py-2 text-lg transition-colors",
                   reactionEmoji === reaction.emoji
                     ? "border-primary bg-primary"
-                    : "border-line-strong hover:bg-surface-sunken",
+                    : "border-transparent bg-surface-sunken hover:bg-line",
                 )}
               >
                 <span>{reaction.emoji}</span>
@@ -497,7 +497,7 @@ export default function StudentDetail() {
                         "flex items-center gap-2 rounded-btn border px-2.5 py-2 text-left text-xs font-medium transition-colors",
                         behaviourCategory === cat.key
                           ? "border-danger bg-danger-bg text-danger"
-                          : "border-line-strong text-fg-secondary hover:bg-surface-sunken",
+                          : "border-transparent bg-surface-sunken text-fg-secondary hover:bg-line",
                       )}
                     >
                       <span

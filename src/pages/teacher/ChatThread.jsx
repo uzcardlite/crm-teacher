@@ -169,7 +169,7 @@ export default function ChatThread() {
                       "rounded-card px-3 py-2 text-sm",
                       isTeacher
                         ? "bg-accent-light text-accent-dark"
-                        : "border border-line bg-surface text-fg",
+                        : "bg-surface text-fg shadow-card",
                     )}
                   >
                     <p className="whitespace-pre-wrap break-words">{message.body}</p>

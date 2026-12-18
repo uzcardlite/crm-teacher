@@ -257,7 +257,7 @@ export default function DailyGrades() {
                         "flex h-11 min-w-[4.5rem] items-center justify-center rounded-btn border px-3 text-base font-bold tabular-nums",
                         current
                           ? scoreColorClass(current, gradeMax)
-                          : "border-line-strong text-fg-faint",
+                          : "border-transparent bg-surface-sunken text-fg-faint",
                       )}
                     >
                       {current ? `${current}/${gradeMax}` : `–/${gradeMax}`}
