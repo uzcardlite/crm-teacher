@@ -18,6 +18,7 @@ import { useTenantModules } from "../../context/TenantModulesContext";
 import { formatDate, groupThousands } from "../../utils/format";
 import { getErrorMessage } from "../../utils/apiError";
 import { cn } from "../../utils/cn";
+import { subjectArtUrl } from "../../utils/subjectArt";
 
 const PAGE_CLASS = "mx-auto max-w-lg space-y-5 px-4 pb-24 pt-3";
 
@@ -63,7 +64,8 @@ function StudentsTab({ groupId, month }) {
   return (
     <div className="space-y-4">
       {/* group totals: a pastel green card, counts as small tinted tiles */}
-      <section className="rounded-card bg-tint-green-bg p-4">
+      <section className="relative rounded-card bg-tint-green-bg p-4">
+        <img src="/kpi/tushum.webp" alt="" className="pointer-events-none absolute right-3 top-3 h-14 w-14 object-contain" />
         <p className="text-[13px] font-medium text-fg-secondary">{t("teacher.groupFinance.collected")}</p>
         <p className="mt-1 font-display text-[30px] font-bold leading-tight tabular-nums text-tint-green-fg">
           {groupThousands(collected)} <span className="text-lg font-semibold opacity-60">{currency}</span>
@@ -182,6 +184,11 @@ export default function GroupDetail() {
         eyebrow={t("teacher.groups.title")}
         title={group?.name || "…"}
         subtitle={group ? t("teacher.groups.studentsCount", { count: group.current_students_count }) : null}
+        action={
+          group ? (
+            <img src={subjectArtUrl(group.name)} alt="" className="h-16 w-16 rounded-2xl bg-surface object-cover shadow-card" />
+          ) : null
+        }
       />
       <Segmented
         options={tabs}
