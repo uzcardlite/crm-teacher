@@ -23,6 +23,7 @@ import Skeleton from "../../components/ui/Skeleton";
 import { toast } from "../../components/ui/Toast";
 import { getErrorMessage } from "../../utils/apiError";
 import { cn } from "../../utils/cn";
+import { subjectArtUrl } from "../../utils/subjectArt";
 import { formatDayRange, formatLongDate } from "../../utils/format";
 
 const PAGE_CLASS = "mx-auto max-w-lg space-y-4 px-4 pb-24 pt-3";
@@ -106,12 +107,12 @@ function WeekStrip({ days, selected, todayIso, counts, alerts, onPick }) {
             aria-pressed={isSelected}
             aria-label={formatLongDate(parseIso(day))}
             className={cn(
-              "u-press flex min-h-[64px] flex-col items-center justify-center gap-0.5 rounded-card border transition-colors",
+              "u-press flex min-h-[64px] flex-col items-center justify-center gap-0.5 rounded-card transition-colors",
               isSelected
-                ? "border-transparent bg-primary text-primary-fg"
+                ? "bg-primary text-primary-fg shadow-card"
                 : isToday
-                  ? "border-accent bg-surface text-fg"
-                  : "border-line bg-surface text-fg-secondary",
+                  ? "bg-surface text-fg shadow-card ring-2 ring-inset ring-accent"
+                  : "bg-surface text-fg-secondary shadow-card",
             )}
           >
             <span className={cn("text-[11px] font-medium", isSelected ? "text-primary-fg/70" : "text-fg-muted")}>
@@ -209,11 +210,14 @@ function LessonRow({ lesson, onMark, onOpenGroup, onRequest, pendingRequest }) {
         className={cn("mb-3 min-w-0 flex-1", lesson.displayState === "live" && "ring-1 ring-accent")}
       >
         <button type="button" onClick={() => onOpenGroup(lesson)} className="block w-full text-left">
-          <div className="flex items-start gap-2">
-            <p className="min-w-0 flex-1 truncate text-base font-semibold text-fg">{lesson.group_name}</p>
-            <span className={cn("shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold", style.chip)}>
-              {t(`teacher.schedule.state.${lesson.displayState}`)}
-            </span>
+          <div className="flex items-center gap-2.5">
+            <img src={subjectArtUrl(lesson.group_name)} alt="" className="h-11 w-11 shrink-0 rounded-xl bg-tint-blue-bg object-cover" />
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-base font-semibold text-fg">{lesson.group_name}</p>
+              <span className={cn("mt-0.5 inline-block rounded-full px-2 py-0.5 text-[11px] font-semibold", style.chip)}>
+                {t(`teacher.schedule.state.${lesson.displayState}`)}
+              </span>
+            </div>
           </div>
           <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-fg-muted">
             {lesson.room_name && (
@@ -447,12 +451,12 @@ export default function Schedule() {
           type="button"
           onClick={() => shiftWeek(-1)}
           aria-label={t("teacher.schedule.prevWeek")}
-          className="u-press flex h-11 w-11 items-center justify-center rounded-btn border border-line bg-surface text-fg-secondary"
+          className="u-press flex h-11 w-11 items-center justify-center rounded-full bg-surface text-fg-secondary shadow-card"
         >
           <ChevronLeft size={18} />
         </button>
         <div className="min-w-0 flex-1 text-center">
-          <p className="text-base font-semibold capitalize text-fg">{weekLabel}</p>
+          <p className="font-display text-base font-semibold capitalize text-fg">{weekLabel}</p>
           <p className="text-xs text-fg-muted">
             {t("teacher.schedule.weekSummary", { count: lessons.length, time: formatDuration(weekMinutes, t) })}
           </p>
@@ -461,7 +465,7 @@ export default function Schedule() {
           type="button"
           onClick={() => shiftWeek(1)}
           aria-label={t("teacher.schedule.nextWeek")}
-          className="u-press flex h-11 w-11 items-center justify-center rounded-btn border border-line bg-surface text-fg-secondary"
+          className="u-press flex h-11 w-11 items-center justify-center rounded-full bg-surface text-fg-secondary shadow-card"
         >
           <ChevronRight size={18} />
         </button>
@@ -474,7 +478,7 @@ export default function Schedule() {
       {/* selected day */}
       <div className="flex items-end justify-between gap-2">
         <div>
-          <p className="text-xl font-bold capitalize text-fg">{selectedLabel}</p>
+          <p className="font-display text-xl font-bold capitalize text-fg">{selectedLabel}</p>
           <p className="text-xs text-fg-muted">
             {dayLessons.length
               ? t("teacher.schedule.daySummary", { count: dayLessons.length, time: formatDuration(dayMinutes, t) })
@@ -482,7 +486,7 @@ export default function Schedule() {
           </p>
         </div>
         {selected !== todayIso && (
-          <button type="button" onClick={goToday} className="u-press min-h-[36px] rounded-full border border-accent px-3 text-xs font-semibold text-accent-dark">
+          <button type="button" onClick={goToday} className="u-press min-h-[36px] rounded-full bg-tint-blue-bg px-3 text-xs font-semibold text-tint-blue-fg">
             {t("teacher.schedule.today")}
           </button>
         )}
