@@ -1,25 +1,21 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router-dom";
-import { Banknote, Cake, ChevronRight, ClipboardList } from "lucide-react";
+import { Cake, ChevronRight } from "lucide-react";
 import { getMyAttendanceDiscipline, getMyWeek, getTeacherMe } from "../../api/teacher";
 import { useTenantModules } from "../../context/TenantModulesContext";
 import FirstVisitGuide from "../../components/ui/FirstVisitGuide";
 import Skeleton from "../../components/ui/Skeleton";
 import { toast } from "../../components/ui/Toast";
 import { getErrorMessage } from "../../utils/apiError";
-import { formatLongDate } from "../../utils/format";
+import { formatLongDate, localIsoDate } from "../../utils/format";
+import { subjectArtUrl } from "../../utils/subjectArt";
 import { cn } from "../../utils/cn";
 
 // Cabinet home (yangi dizayn): "Bugun" title, pastel KPI cards, the lesson
 // that matters right now on a dark navy plaque, today's lessons with state
 // chips, and a short "needs attention" list. Little text, big figures.
 const PAGE_CLASS = "mx-auto max-w-lg space-y-4 px-4 pb-24 pt-3";
-
-function localISO(date = new Date()) {
-  const pad = (n) => String(n).padStart(2, "0");
-  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
-}
 
 function minutesOf(time) {
   if (!time) return null;
@@ -123,8 +119,7 @@ function NowCard({ lessons, current, canMark }) {
   if (!focus) {
     return (
       <section className="rounded-card bg-ink p-5 text-white shadow-card">
-        <p className="text-[13px] font-medium text-white/60">{t("teacher.dashboard.todayLabel")}</p>
-        <p className="mt-1 font-display text-[22px] font-semibold leading-tight">
+        <p className="font-display text-[22px] font-semibold leading-tight">
           {lessons.length ? t("teacher.dashboard.allDoneToday") : t("teacher.dashboard.noLessonsToday")}
         </p>
         <div className="mt-4 flex gap-2.5">
@@ -154,8 +149,11 @@ function NowCard({ lessons, current, canMark }) {
           {focus.time}–{focus.end_time}
         </span>
       </div>
-      <p className="mt-3 truncate font-display text-2xl font-semibold leading-tight">{focus.group_name}</p>
-      <p className="mt-1 truncate text-sm text-white/60">
+      <div className="mt-3 flex items-center gap-3.5">
+        <img src={subjectArtUrl(focus.group_name)} alt="" className="h-14 w-14 shrink-0 rounded-2xl bg-white/90 object-cover" />
+        <div className="min-w-0 flex-1">
+          <p className="truncate font-display text-2xl font-semibold leading-tight">{focus.group_name}</p>
+          <p className="mt-1 truncate text-sm text-white/60">
         {[
           focus.room_name,
           t("teacher.schedule.students", { count: focus.students }),
@@ -166,7 +164,9 @@ function NowCard({ lessons, current, canMark }) {
         ]
           .filter(Boolean)
           .join(" · ")}
-      </p>
+          </p>
+        </div>
+      </div>
       {live && (
         <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-white/10">
           <div className="h-full rounded-full bg-primary" style={{ width: `${progress}%` }} />
@@ -207,6 +207,7 @@ function TodayList({ lessons }) {
           )}
         >
           <p className="w-12 shrink-0 font-display text-base font-semibold tabular-nums text-fg">{lesson.time || "—"}</p>
+          <img src={subjectArtUrl(lesson.group_name)} alt="" className="h-10 w-10 shrink-0 rounded-xl bg-tint-blue-bg object-cover" />
           <div className="min-w-0 flex-1">
             <p className="truncate text-[15px] font-semibold text-fg">{lesson.group_name}</p>
             <p className="truncate text-xs text-fg-muted">
@@ -240,8 +241,8 @@ function AttentionList({ birthdays }) {
       value: birthdays.length > 1 ? `${birthdays[0]} +${birthdays.length - 1}` : birthdays[0],
     });
   }
-  rows.push({ key: "homework", to: "/teacher/homework", icon: ClipboardList, tone: "bg-tint-blue-bg text-tint-blue-fg", label: t("teacher.nav.homework"), value: "" });
-  rows.push({ key: "salary", to: "/teacher/salary", icon: Banknote, tone: "bg-tint-green-bg text-tint-green-fg", label: t("teacher.nav.salary"), value: "" });
+  rows.push({ key: "homework", to: "/teacher/homework", art: "/kpi/eslatma.webp", tone: "bg-tint-blue-bg", label: t("teacher.nav.homework"), value: "" });
+  rows.push({ key: "salary", to: "/teacher/salary", art: "/kpi/fin-oylik.webp", tone: "bg-tint-green-bg", label: t("teacher.nav.salary"), value: "" });
 
   return (
     <section className="rounded-card bg-surface p-2 shadow-card">
@@ -251,8 +252,8 @@ function AttentionList({ birthdays }) {
           to={row.to}
           className="flex min-h-[52px] items-center gap-3 rounded-btn px-3 py-2 transition-colors hover:bg-surface-sunken"
         >
-          <span className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-btn", row.tone)}>
-            <row.icon size={19} strokeWidth={2} />
+          <span className={cn("flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-btn", row.tone)}>
+            {row.art ? <img src={row.art} alt="" className="h-9 w-9 object-contain" /> : <row.icon size={19} strokeWidth={2} />}
           </span>
           <span className="min-w-0 flex-1 truncate text-[15px] font-semibold text-fg">{row.label}</span>
           {row.value !== "" && <span className="max-w-[45%] truncate text-sm tabular-nums text-fg-muted">{row.value}</span>}
@@ -280,7 +281,7 @@ export default function Dashboard() {
       .then(setMe)
       .catch((error) => toast.error(getErrorMessage(error, t("teacher.dashboard.loadError"))));
     getMyWeek()
-      .then((week) => setLessons(week.lessons.filter((lesson) => lesson.date === localISO())))
+      .then((week) => setLessons(week.lessons.filter((lesson) => lesson.date === localIsoDate())))
       .catch(() => setLessons([]));
     const timer = setInterval(() => {
       const now = new Date();
