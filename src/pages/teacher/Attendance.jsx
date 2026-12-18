@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { CheckCheck, CloudOff, MessageSquareText } from "lucide-react";
+import { Check, CheckCheck, CloudOff, MessageSquareText } from "lucide-react";
 import {
   bulkMarkMyAttendance,
   listMyAbsenceNotices,
@@ -11,6 +11,7 @@ import {
 } from "../../api/teacher";
 import MonthGrid from "../../components/attendance/MonthGrid";
 import UnmarkedBanner from "../../components/attendance/UnmarkedBanner";
+import GroupPicker from "../../components/teacher/GroupPicker";
 import LessonTopicCard from "../../components/teacher/LessonTopicCard";
 import MonthSwitcher, { currentMonthValue } from "../../components/ui/MonthSwitcher";
 import PageTitle from "../../components/ui/PageTitle";
@@ -34,13 +35,21 @@ import {
 import { cn } from "../../utils/cn";
 import { localIsoDate } from "../../utils/format";
 
-// Same three-state config (and exact token classes) as the admin
-// DailyAttendance, so marking looks identical across cabinets.
-const STATUS_CONFIG = {
-  present: { labelKey: "growth.attendance.statusPresent", activeClass: "bg-success text-white shadow-card" },
-  late: { labelKey: "growth.attendance.statusLate", activeClass: "bg-warning text-white shadow-card" },
-  absent: { labelKey: "growth.attendance.statusAbsent", activeClass: "bg-danger text-white shadow-card" },
+// Tile look per mark — same cycle as the admin DailyAttendance: one tap walks
+// Bor → Yo'q → Kech → Bor, so a register is one tap per student.
+const STATUS_LOOK = {
+  present: { tile: "bg-tint-green-bg", text: "text-tint-green-fg" },
+  absent: { tile: "bg-tint-rose-bg", text: "text-tint-rose-fg" },
+  late: { tile: "bg-tint-orange-bg", text: "text-tint-orange-fg" },
 };
+const NEXT_STATUS = { undefined: "present", present: "absent", absent: "late", late: "present" };
+
+// "Aziza Karimova" → "Aziza K." — a tile is narrow; the full name is its label.
+function shortName(full) {
+  const parts = String(full || "").trim().split(/\s+/);
+  if (parts.length < 2) return parts[0] || "";
+  return `${parts[0]} ${parts[1][0]}.`;
+}
 
 const PAGE_CLASS = "mx-auto max-w-lg space-y-4 px-4 pb-24 pt-3";
 
@@ -163,8 +172,8 @@ export default function Attendance() {
     }
   }
 
-  function setStatus(studentId, status) {
-    setAttendanceMap((prev) => ({ ...prev, [studentId]: status }));
+  function cycleStatus(studentId) {
+    setAttendanceMap((prev) => ({ ...prev, [studentId]: NEXT_STATUS[prev[studentId]] }));
   }
 
   async function handleSave() {
@@ -200,7 +209,6 @@ export default function Attendance() {
     }
   }
 
-  const selectedGroup = groups.find((group) => String(group.id) === String(groupId));
   const counts = { present: 0, late: 0, absent: 0 };
   roster.forEach((student) => {
     const status = attendanceMap[student.student_id];
@@ -237,14 +245,7 @@ export default function Attendance() {
 
       {mode === "month" ? (
         <>
-          {groups.length > 1 && (
-            <Segmented
-              options={groups.map((group) => ({ value: String(group.id), label: group.name }))}
-              value={String(groupId)}
-              onChange={setGroupId}
-              ariaLabel={t("teacher.attendance.groupLabel")}
-            />
-          )}
+          <GroupPicker groups={groups} value={groupId} onChange={setGroupId} meta={(group) => group.schedule?.time} />
           <MonthSwitcher value={month} onChange={setMonth} />
           {groupId ? <MonthGrid groupId={groupId} month={month} /> : null}
         </>
@@ -270,51 +271,27 @@ export default function Attendance() {
         }}
       />
 
-      {/* Group switch: the shared pill strip (scrolls when long). With a
-          single group there is nothing to switch — its name heads the list. */}
-      {groups.length > 1 && (
-        <Segmented
-          options={groups.map((group) => ({ value: String(group.id), label: group.name }))}
-          value={String(groupId)}
-          onChange={setGroupId}
-          ariaLabel={t("teacher.attendance.groupLabel")}
-        />
-      )}
+      <GroupPicker groups={groups} value={groupId} onChange={setGroupId} meta={(group) => group.schedule?.time} />
 
       <DateInput
-        label={t("teacher.attendance.dateLabel")}
+        aria-label={t("teacher.attendance.dateLabel")}
         className="w-full"
         value={date}
         onChange={(event) => setDate(event.target.value)}
       />
 
       {!groupId ? (
-        <EmptyState
-          size="md"
-          icon={CheckCheck}
-          title={groups.length === 0 ? t("teacher.attendance.noGroups") : t("teacher.attendance.selectGroupTitle")}
-          description={t("teacher.attendance.selectGroupDescription")}
-        />
+        <EmptyState size="md" icon={CheckCheck} title={groups.length === 0 ? t("teacher.attendance.noGroups") : t("teacher.attendance.selectGroupTitle")} />
       ) : loadingDaily ? (
-        <Card padding="p-0" className="overflow-hidden">
-          {Array.from({ length: 5 }).map((_, index) => (
-            <div key={index} className="flex items-center justify-between gap-3 border-b border-line px-4 py-3 last:border-0">
-              <Skeleton className="h-4 w-32" />
-              <Skeleton className="h-8 w-36 rounded-lg" />
-            </div>
+        <div className="grid grid-cols-3 gap-2.5">
+          {Array.from({ length: 6 }).map((_, index) => (
+            <Skeleton key={index} className="h-[132px] rounded-[20px]" />
           ))}
-        </Card>
+        </div>
       ) : roster.length === 0 ? (
-        <EmptyState
-          size="md"
-          icon={CheckCheck}
-          title={t("teacher.attendance.emptyTitle")}
-          description={t("teacher.attendance.emptyDescription")}
-        />
+        <EmptyState size="md" icon={CheckCheck} title={t("teacher.attendance.emptyTitle")} />
       ) : (
         <>
-          {!offlineRoster && <LessonTopicCard groupId={groupId} date={date} />}
-
           {/* Summary: pastel count cards (green / orange / rose + one plain). */}
           <div className="grid grid-cols-4 gap-2">
             {[
@@ -330,69 +307,81 @@ export default function Attendance() {
             ))}
           </div>
 
-          <div className="flex items-baseline justify-between px-1">
-            <h2 className="min-w-0 truncate font-display text-lg font-semibold text-fg">
-              {selectedGroup ? selectedGroup.name : t("teacher.attendance.studentsTitle")}
-            </h2>
-            {unmarked > 0 && (
-              <button type="button" onClick={markAllPresent} className="min-h-[36px] shrink-0 text-sm font-semibold text-accent-dark">
-                {t("teacher.attendance.allPresent")}
-              </button>
-            )}
-          </div>
-
-          <Card padding="p-0" className="overflow-hidden">
-            <ul>
-              {roster.map((student, index) => {
-                const currentStatus = attendanceMap[student.student_id];
-                return (
-                  <li
-                    key={student.student_id}
-                    className={cn("flex items-center gap-3 py-2.5 pl-4 pr-3", index > 0 && "border-t border-line")}
-                  >
-                    <Avatar photoUrl={student.photo_url} name={student.student_full_name} size="md" zoomOnHover />
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-[15px] font-medium text-fg">{student.student_full_name}</span>
-                      {notices[student.student_id] && (
-                        <span className="mt-0.5 flex items-start gap-1 text-xs text-info">
-                          <MessageSquareText className="mt-px h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                          <span className="line-clamp-2">
-                            {t("teacher.attendance.parentNotice", {
-                              reason: notices[student.student_id].join("; "),
-                            })}
-                          </span>
-                        </span>
-                      )}
-                    </span>
-                    {/* Bor / Kech / Yo'q — one segmented control per student */}
-                    <span className="grid shrink-0 grid-cols-3 gap-0.5 rounded-full bg-surface-sunken p-0.5">
-                      {Object.entries(STATUS_CONFIG).map(([status, config]) => {
-                        const isActive = currentStatus === status;
-                        return (
-                          <button
-                            key={status}
-                            type="button"
-                            onClick={() => setStatus(student.student_id, status)}
-                            aria-label={t(config.labelKey)}
-                            aria-pressed={isActive}
-                            className={cn(
-                              "h-8 w-11 rounded-full text-xs font-semibold transition-colors",
-                              isActive ? config.activeClass : "text-fg-muted",
-                            )}
-                          >
-                            {t(`teacher.attendance.short.${status}`)}
-                          </button>
-                        );
-                      })}
+          {/* Parents who announced an absence: the reason, never hidden in a tile. */}
+          {roster.some((student) => notices[student.student_id]) && (
+            <ul className="space-y-1.5 rounded-card bg-tint-blue-bg p-3">
+              {roster
+                .filter((student) => notices[student.student_id])
+                .map((student) => (
+                  <li key={student.student_id} className="flex items-start gap-2 text-xs text-tint-blue-fg">
+                    <MessageSquareText className="mt-px h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <span className="min-w-0">
+                      <b className="font-semibold">{shortName(student.student_full_name)}</b>{" "}
+                      {notices[student.student_id].join("; ")}
                     </span>
                   </li>
+                ))}
+            </ul>
+          )}
+
+          <section className="rounded-[26px] bg-surface p-3 shadow-card">
+            <div className="mb-3 flex items-center justify-between gap-2 pl-1">
+              <h2 className="font-display text-lg font-semibold text-fg">{t("teacher.attendance.studentsTitle")}</h2>
+              <button
+                type="button"
+                onClick={markAllPresent}
+                disabled={unmarked === 0}
+                className="flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-tint-green-bg px-3.5 text-sm font-semibold text-tint-green-fg transition-colors disabled:opacity-40"
+              >
+                <Check size={16} strokeWidth={2.5} />
+                {t("teacher.attendance.allPresent")}
+              </button>
+            </div>
+
+            <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-4">
+              {roster.map((student) => {
+                const status = attendanceMap[student.student_id];
+                const look = STATUS_LOOK[status];
+                const label = status ? t(`teacher.attendance.short.${status}`) : "—";
+                return (
+                  <button
+                    key={student.student_id}
+                    type="button"
+                    onClick={() => cycleStatus(student.student_id)}
+                    aria-label={`${student.student_full_name}: ${label}`}
+                    className={cn(
+                      "relative flex min-w-0 flex-col items-center gap-1.5 rounded-[20px] px-1.5 pb-3 pt-3.5 text-center transition-colors",
+                      look ? look.tile : "bg-surface-sunken",
+                    )}
+                  >
+                    {notices[student.student_id] && (
+                      <MessageSquareText
+                        className="absolute right-2 top-2 h-4 w-4 text-tint-blue-fg"
+                        aria-label={t("teacher.attendance.parentNotice", { reason: notices[student.student_id].join("; ") })}
+                      />
+                    )}
+                    <Avatar
+                      photoUrl={student.photo_url}
+                      name={student.student_full_name}
+                      size="lg"
+                      className="h-14 w-14 ring-4 ring-surface/80"
+                    />
+                    <span className="w-full truncate text-sm font-semibold text-fg">{shortName(student.student_full_name)}</span>
+                    <span className={cn("text-xs font-bold", look ? look.text : "text-fg-faint")}>{label}</span>
+                  </button>
                 );
               })}
-            </ul>
-          </Card>
-          <Button className="h-12 w-full text-base" onClick={handleSave} disabled={saving}>
-            {saving ? t("teacher.common.saving") : t("teacher.common.save")}
-          </Button>
+            </div>
+          </section>
+
+          {!offlineRoster && <LessonTopicCard groupId={groupId} date={date} />}
+
+          {/* Save sits right above the tab bar so it never scrolls away. */}
+          <div className="sticky bottom-[calc(var(--tab-bar-h,5rem)+0.5rem)] z-10">
+            <Button className="h-12 w-full text-base shadow-dock" onClick={handleSave} disabled={saving}>
+              {saving ? t("teacher.common.saving") : t("teacher.common.save")}
+            </Button>
+          </div>
         </>
       )}
       </>

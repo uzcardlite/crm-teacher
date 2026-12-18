@@ -163,7 +163,7 @@
         "subtitle": "Bu darslarda davomat hali belgilanmagan",
         "openLesson": "Belgilash",
         "lockedTitle": "Muddati o'tgan darslar",
-        "lockedHint": "{{n}} kundan eski darslarni faqat administrator belgilay oladi. Administratorga murojaat qiling.",
+        "lockedHint": "Faqat administrator belgilaydi",
         "streak": "{{n}} kun ketma-ket o'z vaqtida",
         "monthPercent": "Bu oyda o'z vaqtida: {{n}}%",
         "allDone": "Hamma darslar belgilangan",
