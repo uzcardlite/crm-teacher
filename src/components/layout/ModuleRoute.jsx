@@ -20,7 +20,6 @@ export default function ModuleRoute({ moduleKey, requiredPermission, requiredPer
         <EmptyState
           icon={Lock}
           title="Bu bo'lim sizning tarifingizda mavjud emas"
-          description="Ushbu modulni yoqish uchun administratsiya bilan bog'laning."
         />
       </div>
     );
@@ -39,7 +38,6 @@ export default function ModuleRoute({ moduleKey, requiredPermission, requiredPer
         <EmptyState
           icon={Lock}
           title="Sizda bu bo'limga kirish huquqi yo'q"
-          description="Ushbu bo'limga kirish uchun tegishli ruxsat administratsiya tomonidan berilishi kerak."
         />
       </div>
     );

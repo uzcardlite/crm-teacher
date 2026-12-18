@@ -6,7 +6,8 @@ import { subjectArtUrl } from "../../utils/subjectArt";
  * The teacher's groups as cards with the subject's 3D picture — the one group
  * switch for every page (Davomat, Vazifa, Baholar, Rag'bat). The picked card
  * is the dark navy plaque (blue in dark mode); a long list scrolls sideways.
- * With a single group the card fills the row and simply names the group.
+ * With a single group there is nothing to pick: a plain white card fills the
+ * row and simply names the group (no "selected" plaque next to blue buttons).
  *
  * `meta(group)` optionally returns a short line above the name (e.g. a time).
  */
@@ -23,14 +24,14 @@ export default function GroupPicker({ groups, value, onChange, meta, className }
     >
       {groups.map((group) => {
         const id = String(group.id);
-        const active = id === String(value);
+        const active = !single && id === String(value);
         const line = meta?.(group);
         return (
           <button
             key={id}
             type="button"
             role="tab"
-            aria-selected={active}
+            aria-selected={single || active}
             onClick={() => onChange(id)}
             className={cn(
               "flex snap-start items-center gap-3 rounded-[20px] p-2.5 pr-4 text-left shadow-card transition-colors",

@@ -1,12 +1,12 @@
 import { cn } from "../../utils/cn";
 
-// Yangi dizayn buttons: one solid brand-blue primary, a quiet grey
-// secondary, text-only ghost. `brand` is kept as an alias
+// Yangi dizayn buttons: one solid brand-blue primary, a white
+// shadowed secondary (reads on the grey page), text-only ghost. `brand` is kept as an alias
 // of primary so older call sites need no change.
 const VARIANT_STYLES = {
   primary: "bg-primary text-primary-fg hover:bg-accent-dark",
   brand: "bg-primary text-primary-fg hover:bg-accent-dark",
-  secondary: "bg-surface-sunken text-fg hover:bg-line",
+  secondary: "bg-surface text-fg shadow-card hover:bg-surface-sunken",
   ghost: "bg-transparent text-fg-secondary hover:bg-surface-sunken",
   danger: "bg-danger text-white hover:bg-danger/90",
 };

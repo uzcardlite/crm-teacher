@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Check } from "lucide-react";
 import {
   bulkSaveMyDailyGrades,
   listMyDailyGrades,
@@ -10,9 +11,9 @@ import Avatar from "../../components/ui/Avatar";
 import Button from "../../components/ui/Button";
 import Card from "../../components/ui/Card";
 import DateInput from "../../components/ui/DateInput";
+import GroupPicker from "../../components/teacher/GroupPicker";
 import EmptyState from "../../components/ui/EmptyState";
 import Input from "../../components/ui/Input";
-import Select from "../../components/ui/Select";
 import Skeleton from "../../components/ui/Skeleton";
 import { toast } from "../../components/ui/Toast";
 import { getErrorMessage } from "../../utils/apiError";
@@ -136,7 +137,6 @@ export default function DailyGrades() {
         <EmptyState
           size="md"
           title={t("teacher.dailyGrades.noGroupsTitle")}
-          description={t("teacher.dailyGrades.noGroupsDescription")}
         />
       </div>
     );
@@ -144,34 +144,13 @@ export default function DailyGrades() {
 
   return (
     <div className={PAGE_CLASS}>
-      {/* Group + date pickers */}
-      <div className="grid grid-cols-2 gap-3">
-        <Select
-          label={t("teacher.dailyGrades.group")}
-          value={groupId}
-          onChange={(event) => setGroupId(event.target.value)}
-        >
-          {groups.map((group) => (
-            <option key={group.id} value={group.id}>
-              {group.name}
-            </option>
-          ))}
-        </Select>
-        <DateInput
-          label={t("teacher.dailyGrades.date")}
-          value={date}
-          onChange={(event) => setDate(event.target.value)}
-          max={todayISO()}
-        />
-      </div>
-
-      {/* Which scale this group is graded on. Stated up front so the teacher
-          never has to infer it from how many buttons happen to be drawn. */}
-      {roster.length > 0 && (
-        <p className="px-0.5 text-xs text-fg-muted">
-          {t("teacher.dailyGrades.scaleHint", { max: gradeMax })}
-        </p>
-      )}
+      <GroupPicker groups={groups} value={groupId} onChange={setGroupId} />
+      <DateInput
+        aria-label={t("teacher.dailyGrades.date")}
+        value={date}
+        onChange={(event) => setDate(event.target.value)}
+        max={todayISO()}
+      />
 
       {/* Progress */}
       {roster.length > 0 && (
@@ -225,14 +204,13 @@ export default function DailyGrades() {
                     {student.student_full_name}
                   </span>
                   {current ? (
-                    <span className="shrink-0 rounded-full bg-success-bg px-2 py-0.5 text-[10px] font-bold text-success">
-                      {t("teacher.dailyGrades.graded")}
+                    <span
+                      className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-tint-green-bg text-tint-green-fg"
+                      aria-label={t("teacher.dailyGrades.graded")}
+                    >
+                      <Check size={14} strokeWidth={3} />
                     </span>
-                  ) : (
-                    <span className="shrink-0 rounded-full bg-surface-sunken px-2 py-0.5 text-[10px] font-bold text-fg-secondary">
-                      {t("teacher.dailyGrades.notGraded")}
-                    </span>
-                  )}
+                  ) : null}
                 </div>
                 {asButtons ? (
                   <div className={cn("grid gap-2", scoreGridClass(gradeMax))}>
@@ -249,7 +227,7 @@ export default function DailyGrades() {
                             "flex h-11 items-center justify-center rounded-btn border text-lg font-bold tabular-nums transition-colors",
                             isActive
                               ? scoreColorClass(value, gradeMax)
-                              : "border-line-strong text-fg-muted hover:bg-surface-sunken",
+                              : "border-transparent bg-surface-sunken text-fg-secondary hover:bg-line",
                           )}
                         >
                           {value}

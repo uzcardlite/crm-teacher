@@ -13,11 +13,12 @@ import {
 import Avatar from "../../components/ui/Avatar";
 import Button from "../../components/ui/Button";
 import Card from "../../components/ui/Card";
+import { cn } from "../../utils/cn";
+import GroupPicker from "../../components/teacher/GroupPicker";
 import EmptyState from "../../components/ui/EmptyState";
 import Input from "../../components/ui/Input";
 import DateInput from "../../components/ui/DateInput";
 import Modal from "../../components/ui/Modal";
-import Select from "../../components/ui/Select";
 import Skeleton from "../../components/ui/Skeleton";
 import { toast } from "../../components/ui/Toast";
 import { getErrorMessage } from "../../utils/apiError";
@@ -52,7 +53,11 @@ export default function Exams() {
 
   useEffect(() => {
     listMyGroups()
-      .then(setGroups)
+      .then((list) => {
+        setGroups(list);
+        // The first group opens straight away — most teachers have one or two.
+        setGroupId((current) => current || (list[0] ? String(list[0].id) : ""));
+      })
       .catch((error) => toast.error(getErrorMessage(error, t("teacher.exams.groupsError"))));
     // Silent: a missing default only means the field starts at 100, which is
     // not worth a toast on top of whatever else failed.
@@ -188,40 +193,39 @@ export default function Exams() {
   return (
     <div className={PAGE_CLASS}>
       <div className="flex flex-col gap-3">
-        <Select
-          label={t("teacher.exams.groupLabel")}
-          className="w-full"
-          value={groupId}
-          onChange={(event) => setGroupId(event.target.value)}
-          disabled={groups.length === 0}
-        >
-          <option value="">{t("teacher.exams.selectGroup")}</option>
-          {groups.map((group) => (
-            <option key={group.id} value={group.id}>
-              {group.name}
-            </option>
-          ))}
-        </Select>
+        <GroupPicker groups={groups} value={groupId} onChange={setGroupId} />
 
         {groupId && (
           <>
-            <Select
-              label={t("teacher.exams.examLabel")}
-              className="w-full"
-              value={examId}
-              onChange={(event) => setExamId(event.target.value)}
-            >
-              <option value="">{t("teacher.exams.selectExam")}</option>
-              {exams.map((exam) => (
-                <option key={exam.id} value={exam.id}>
-                  {exam.name}
-                </option>
-              ))}
-            </Select>
-            <Button className="h-12 w-full text-[15px]" onClick={openCreateModal}>
-              <Plus size={16} />
-              {t("teacher.exams.newExam")}
-            </Button>
+            {/* Exams as pills, newest action first: one tap picks the register. */}
+            <div role="tablist" aria-label={t("teacher.exams.examLabel")} className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
+              <button
+                type="button"
+                onClick={openCreateModal}
+                className="flex h-10 shrink-0 items-center gap-1.5 rounded-full bg-primary px-4 text-sm font-semibold text-primary-fg transition-colors hover:bg-accent-dark"
+              >
+                <Plus size={16} />
+                {t("teacher.exams.newExam")}
+              </button>
+              {exams.map((exam) => {
+                const active = exam.id === examId;
+                return (
+                  <button
+                    key={exam.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setExamId(exam.id)}
+                    className={cn(
+                      "h-10 max-w-[14rem] shrink-0 truncate rounded-full px-4 text-sm font-semibold shadow-card transition-colors",
+                      active ? "bg-ink text-white dark:bg-primary" : "bg-surface text-fg-secondary hover:text-fg",
+                    )}
+                  >
+                    {exam.name}
+                  </button>
+                );
+              })}
+            </div>
           </>
         )}
       </div>
@@ -231,7 +235,6 @@ export default function Exams() {
           size="md"
           icon={GraduationCap}
           title={t("teacher.exams.selectExamTitle")}
-          description={t("teacher.exams.selectExamDescription")}
         />
       ) : loadingRoster ? (
         Array.from({ length: 5 }).map((_, index) => (
@@ -248,7 +251,6 @@ export default function Exams() {
           size="md"
           icon={GraduationCap}
           title={t("teacher.exams.emptyStudentsTitle")}
-          description={t("teacher.exams.emptyStudentsDescription")}
         />
       ) : (
         <>

@@ -13,12 +13,12 @@ import {
 import Badge from "../../components/ui/Badge";
 import Button from "../../components/ui/Button";
 import Card from "../../components/ui/Card";
+import GroupPicker from "../../components/teacher/GroupPicker";
 import EmptyState from "../../components/ui/EmptyState";
 import IconButton from "../../components/ui/IconButton";
 import Input from "../../components/ui/Input";
 import DateInput from "../../components/ui/DateInput";
 import Modal from "../../components/ui/Modal";
-import Select from "../../components/ui/Select";
 import Skeleton from "../../components/ui/Skeleton";
 import Textarea from "../../components/ui/Textarea";
 import { toast } from "../../components/ui/Toast";
@@ -54,7 +54,11 @@ export default function Homework() {
 
   useEffect(() => {
     listMyGroups()
-      .then(setGroups)
+      .then((list) => {
+        setGroups(list);
+        // The first group opens straight away — most teachers have one or two.
+        setGroupId((current) => current || (list[0] ? String(list[0].id) : ""));
+      })
       .catch((error) => toast.error(getErrorMessage(error, t("teacher.homework.groupsError"))));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -173,20 +177,7 @@ export default function Homework() {
     <div className={PAGE_CLASS}>
       <PageTitle title={t("teacher.nav.homework")} />
       <div className="flex flex-col gap-3">
-        <Select
-          label={t("teacher.homework.groupLabel")}
-          className="w-full"
-          value={groupId}
-          onChange={(event) => setGroupId(event.target.value)}
-          disabled={groups.length === 0}
-        >
-          <option value="">{t("teacher.homework.selectGroup")}</option>
-          {groups.map((group) => (
-            <option key={group.id} value={group.id}>
-              {group.name}
-            </option>
-          ))}
-        </Select>
+        <GroupPicker groups={groups} value={groupId} onChange={setGroupId} />
 
         {groupId && (
           <Button className="h-12 w-full text-[15px]" onClick={openCreateModal}>
@@ -201,7 +192,6 @@ export default function Homework() {
           size="md"
           icon={ClipboardList}
           title={t("teacher.homework.selectGroupTitle")}
-          description={t("teacher.homework.selectGroupDescription")}
         />
       ) : loading ? (
         Array.from({ length: 5 }).map((_, index) => (
@@ -215,7 +205,6 @@ export default function Homework() {
           size="md"
           icon={ClipboardList}
           title={t("teacher.homework.emptyTitle")}
-          description={t("teacher.homework.emptyDescription")}
         />
       ) : (
         homeworks.map((hw) => {

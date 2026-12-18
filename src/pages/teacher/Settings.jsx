@@ -59,8 +59,8 @@ const APP_VERSION = import.meta.env.VITE_APP_VERSION || "1.0.0";
 function Section({ icon: Icon, title, description, children }) {
   return (
     <Card padding="p-4">
-      <div className="mb-3 flex items-start gap-2.5">
-        <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-btn bg-tint-blue-bg text-tint-blue-fg">
+      <div className="mb-3 flex items-center gap-2.5">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-btn bg-tint-blue-bg text-tint-blue-fg">
           <Icon size={16} />
         </span>
         <div className="min-w-0">
@@ -393,7 +393,6 @@ export default function Settings() {
       <Section
         icon={Star}
         title={t("teacher.settings.gradingTitle")}
-        description={t("teacher.settings.gradingDescription")}
       >
         {gradingLoading || !grading ? (
           <Skeleton className="h-24 w-full rounded-btn" />
@@ -501,7 +500,6 @@ export default function Settings() {
       <Section
         icon={LayoutGrid}
         title={t("teacher.settings.tabBarTitle")}
-        description={t("teacher.settings.tabBarDescription")}
       >
         <ul className="flex flex-col gap-1">
           {orderedNav.map((item, index) => {
@@ -614,7 +612,6 @@ export default function Settings() {
       <Section
         icon={Lock}
         title={t("teacher.settings.securityTitle")}
-        description={t("teacher.settings.securityDescription")}
       >
         <form onSubmit={handlePasswordSubmit} className="flex flex-col gap-4">
           <Input

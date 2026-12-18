@@ -253,7 +253,6 @@ export default function Chat() {
           size="md"
           icon={MessagesSquare}
           title={t("teacher.chat.emptyTitle")}
-          description={t("teacher.chat.emptyDescription")}
         />
       ) : (
         sections.map(([groupName, groupThreads]) => (

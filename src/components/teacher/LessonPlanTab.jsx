@@ -110,7 +110,6 @@ export default function LessonPlanTab({ groupId }) {
           size="md"
           icon={ListOrdered}
           title={t("teacher.lessonPlan.emptyTitle")}
-          description={t("teacher.lessonPlan.emptyDescription")}
           action={
             <Button onClick={() => setAdding(true)}>
               <Plus size={16} aria-hidden="true" />

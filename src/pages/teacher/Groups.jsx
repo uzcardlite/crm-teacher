@@ -38,7 +38,7 @@ export default function Groups() {
       {groups === null ? (
         <Skeleton className="h-48 w-full rounded-card" />
       ) : groups.length === 0 ? (
-        <EmptyState size="md" icon={UsersRound} title={t("teacher.groups.emptyTitle")} description={t("teacher.groups.emptyDescription")} />
+        <EmptyState size="md" icon={UsersRound} title={t("teacher.groups.emptyTitle")} />
       ) : (
         <GroupedList>
           {groups.map((group) => (

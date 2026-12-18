@@ -455,7 +455,7 @@
       "hintHourly": "{{sessions}} ta dars × {{rate}} so'm",
       "hintFixed": "Belgilangan oylik maosh: {{rate}} so'm",
       "hintPercentage": "Guruhlardan yig'ilgan to'lovlarning {{percent}}%",
-      "notPublishedTitle": "Bu oy uchun oylik hali hisoblanmagan",
+      "notPublishedTitle": "Hali hisoblanmagan",
       "notPublishedDescription": "Markaz oylikni hisoblab, tasdiqlagach shu yerda ko'rinadi.",
       "publishedAt": "{{date}} da tasdiqlangan"
     },

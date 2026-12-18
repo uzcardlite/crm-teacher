@@ -455,7 +455,7 @@
       "hintHourly": "{{sessions}} занятий × {{rate}} сум",
       "hintFixed": "Фиксированный оклад: {{rate}} сум",
       "hintPercentage": "{{percent}}% от собранных оплат групп",
-      "notPublishedTitle": "Зарплата за этот месяц ещё не рассчитана",
+      "notPublishedTitle": "Ещё не рассчитана",
       "notPublishedDescription": "Появится здесь после того, как центр рассчитает и подтвердит зарплату.",
       "publishedAt": "Подтверждено {{date}}"
     },

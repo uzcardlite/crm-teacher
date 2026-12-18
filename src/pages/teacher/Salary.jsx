@@ -167,7 +167,6 @@ export default function Salary() {
           size="md"
           icon={Calculator}
           title={t("teacher.salary.notPublishedTitle")}
-          description={t("teacher.salary.notPublishedDescription")}
         />
       ) : (
         <>

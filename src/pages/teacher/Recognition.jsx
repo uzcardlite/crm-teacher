@@ -26,6 +26,7 @@ import Badge from "../../components/ui/Badge";
 import Button from "../../components/ui/Button";
 import Card from "../../components/ui/Card";
 import DateInput from "../../components/ui/DateInput";
+import GroupPicker from "../../components/teacher/GroupPicker";
 import EmptyState from "../../components/ui/EmptyState";
 import IconButton from "../../components/ui/IconButton";
 import Modal from "../../components/ui/Modal";
@@ -134,7 +135,10 @@ export default function Recognition() {
 
   useEffect(() => {
     listMyGroups()
-      .then(setGroups)
+      .then((list) => {
+        setGroups(list);
+        setGroupId((current) => current || (list[0] ? String(list[0].id) : ""));
+      })
       .catch((error) => toast.error(getErrorMessage(error, t("teacher.recognition.groupsError"))));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -326,27 +330,13 @@ export default function Recognition() {
   return (
     <div className={PAGE_CLASS}>
       <PageTitle title={t("teacher.nav.recognition")} />
-      <Select
-        label={t("teacher.recognition.groupLabel")}
-        className="w-full"
-        value={groupId}
-        onChange={(event) => setGroupId(event.target.value)}
-        disabled={groups.length === 0}
-      >
-        <option value="">{t("teacher.recognition.selectGroup")}</option>
-        {groups.map((group) => (
-          <option key={group.id} value={group.id}>
-            {group.name}
-          </option>
-        ))}
-      </Select>
+      <GroupPicker groups={groups} value={groupId} onChange={setGroupId} />
 
       {!groupId ? (
         <EmptyState
           size="md"
           icon={Sparkles}
           title={t("teacher.recognition.selectGroupTitle")}
-          description={t("teacher.recognition.selectGroupDescription")}
         />
       ) : (
         <>
@@ -441,7 +431,6 @@ export default function Recognition() {
                   size="md"
                   icon={Sparkles}
                   title={t("teacher.reactions.emptyTitle")}
-                  description={t("teacher.reactions.emptyDescription")}
                 />
               ) : (
                 reactions.map((row) => (
@@ -513,7 +502,6 @@ export default function Recognition() {
                   size="md"
                   icon={Users}
                   title={t("teacher.reactions.friendEmptyTitle")}
-                  description={t("teacher.reactions.friendEmptyDescription")}
                 />
               ) : (
                 friends.map((row) => (
@@ -637,7 +625,6 @@ export default function Recognition() {
                   size="md"
                   icon={AlertTriangle}
                   title={t("teacher.behaviour.emptyTitle")}
-                  description={t("teacher.behaviour.emptyDescription")}
                 />
               ) : (
                 behaviourRecords.map((row) => {

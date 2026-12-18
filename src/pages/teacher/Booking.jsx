@@ -200,7 +200,6 @@ export default function Booking() {
               size="md"
               icon={CalendarClock}
               title={t("teacher.booking.emptySlotsTitle")}
-              description={t("teacher.booking.emptySlotsDescription")}
             />
           ) : (
             slots.map((slot) => {
@@ -244,7 +243,6 @@ export default function Booking() {
           size="md"
           icon={CalendarClock}
           title={t("teacher.booking.emptyBookingsTitle")}
-          description={t("teacher.booking.emptyBookingsDescription")}
         />
       ) : (
         bookings.map((booking) => {
