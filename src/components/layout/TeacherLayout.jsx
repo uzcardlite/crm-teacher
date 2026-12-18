@@ -10,7 +10,6 @@ import {
   MessageCircle,
   Moon,
   Settings,
-  Sun,
   X,
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
@@ -378,19 +377,15 @@ export default function TeacherLayout() {
               <button
                 type="button"
                 onClick={toggleTheme}
+                role="switch"
+                aria-checked={isDark}
                 className={cn(drawerRowClass, "text-fg-secondary hover:bg-surface-sunken")}
               >
-                {/* Icon + label name the CURRENT mode, and the switch is ON in
-                    that same mode — so nothing contradicts (dark → Moon +
-                    "Tungi rejim" + switch on). */}
-                {isDark ? (
-                  <Moon size={20} className="shrink-0 text-fg-faint" />
-                ) : (
-                  <Sun size={20} className="shrink-0 text-fg-faint" />
-                )}
-                <span className="flex-1 text-left">
-                  {t(isDark ? "profile.darkMode" : "profile.lightMode")}
-                </span>
+                {/* One fixed label — "Tungi rejim" — and the switch says
+                    whether it is on. A label that flipped with the mode read
+                    "Kunduzgi rejim" next to an OFF switch while in light mode. */}
+                <Moon size={20} className="shrink-0 text-fg-faint" />
+                <span className="flex-1 text-left">{t("profile.darkMode")}</span>
                 {/* Flex + padding keeps the knob inside the track at both ends:
                     32px inner width, 16px knob, 16px travel (translate-x-4). */}
                 <span
